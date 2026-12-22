@@ -1,0 +1,37 @@
+{
+  "format_version": "1.0",
+  "instrument_id": "k9-hp-v0.4",
+  "implementation_status": "IMPLEMENTED",
+  "role": "WORKING_INSTRUMENT",
+  "scientific_classification": "NON_NORMATIVE",
+  "certification": "NOT_CERTIFIED",
+  "reference_status": "REFERENCE_UNAVAILABLE",
+  "source": {
+    "package": "K9_V0_4_C1_FINAL_20261025",
+    "hp_v0_4_sha256": "005f5a08ca03f94b88f2b7e130e251f04a29473cea51becd9e11a8352d8a7fca",
+    "input_adapter_v0_4_sha256": "578ce5afd418a95d79d391e1f85c0ac88c653122438a3bce6212325310736277",
+    "zero_chi2_v0_4_sha256": "6629c85166f699c832975414c4f2ac8374c23b7297b1af835f459ce47a4570ab"
+  },
+  "input_contract": {
+    "accepted_shapes": ["K9_BASE", "K9_REAL_WRAPPER"],
+    "numeric_semantics": "exact decimal time strings and nonnegative integer counts"
+  },
+  "admission_limits": {
+    "job_bytes": 1048576,
+    "max_points": 31114,
+    "max_time_token_characters": 4096,
+    "max_integer_bits": 4096,
+    "max_exact_fraction_component_bits": 4096
+  },
+  "frozen_core_limits": {
+    "hp_max_bracket_expansions": 4096,
+    "hp_max_root_iterations": 512,
+    "zero_chi2_max_items": 1000,
+    "zero_chi2_max_input_bits": 4096
+  },
+  "limitations": [
+    "No independent R2 reference is available until T3.",
+    "A successful K9 computation is not Laboratory verification.",
+    "Subprocess isolation and mandatory timeout are deferred to T4."
+  ]
+}

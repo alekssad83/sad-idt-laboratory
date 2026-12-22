@@ -1,0 +1,1 @@
+Put your CSV file here (header `t,y`) and start the workflow *run-my-data* in your own copy of the repository. Do not upload personal or confidential data: in a public repository everyone can read it.

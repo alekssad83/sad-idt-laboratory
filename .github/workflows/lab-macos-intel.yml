@@ -1,0 +1,86 @@
+name: lab-macos-intel
+# Manual start. Free in public repositories.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  lab:
+    name: Laboratory 1.0 (${{ matrix.kind }})
+    runs-on: macos-15-intel
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [standalone, setup-python]
+    steps:
+      - uses: actions/checkout@v6
+      - name: Files match the manifest
+        run: shasum -a 256 --quiet -c MANIFEST_SHA256.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - name: Choose Python
+        run: |
+          if [ "${{ matrix.kind }}" = standalone ]; then
+            python -m pip install --quiet uv
+            uv python install 3.12.14
+            PY=$(uv python find --managed-python 3.12.14)
+          else
+            PY=$(python -c 'import sys; print(sys.executable)')
+          fi
+          echo "PY=$PY" >> "$GITHUB_ENV"
+          mkdir -p "$HOME/out"
+          { sw_vers; uname -a; sysctl -n machdep.cpu.brand_string; "$PY" --version; shasum -a 256 "$PY"; echo "PY=$PY"; } | tee "$HOME/out/machine.txt"
+      - name: Install and create the profile
+        run: |
+          bash addon/setup_lab.sh "$PY" "$HOME/lab10" 2>&1 | tee "$HOME/out/setup.txt"
+          test "${PIPESTATUS[0]}" -eq 0
+      - name: Installation facts
+        run: |
+          cp "$HOME/lab10/venv/share/idt-lab/"* "$HOME/out/"
+          shasum -a 256 "$HOME/lab10/wheel/"* > "$HOME/out/wheel-sha256.txt"
+          "$HOME/lab10/venv/bin/python" -B -m pip freeze > "$HOME/out/pip-freeze.txt"
+      - name: 36 jobs, one run each, compared with the author's Mac
+        run: python tools/run_lab_suite.py "$HOME/lab10/lab" comparison expected/LAB_EXPECTED_2026-12-22.json "$HOME/out/suite"
+      - name: Author's own test suite
+        if: ${{ !cancelled() }}
+        run: |
+          umask 022
+          "$PY" -m venv "$HOME/tests-venv"
+          "$HOME/tests-venv/bin/python" -m pip install --quiet pytest -r addon/requirements.txt
+          cp -R idt-lab "$HOME/tests-copy"
+          cd "$HOME/tests-copy"
+          PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD/src" "$HOME/tests-venv/bin/python" -m pytest -q -rfs -p no:cacheprovider --basetemp="$HOME/pt" > "$HOME/out/author-tests.txt" 2>&1 || CODE=$?
+          tail -n 25 "$HOME/out/author-tests.txt"
+          exit "${CODE:-0}"
+      - name: Pack results
+        if: ${{ always() }}
+        run: |
+          cd "$HOME/out" && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 shasum -a 256 > SHA256SUMS.txt
+          tar -czf "$GITHUB_WORKSPACE/lab-${{ matrix.kind }}.tar.gz" -C "$HOME" out
+      - uses: actions/upload-artifact@v7
+        if: ${{ always() }}
+        with:
+          name: lab-${{ matrix.kind }}
+          path: lab-${{ matrix.kind }}.tar.gz
+
+  verify-on-linux:
+    name: Check the sealed Mac reports on Linux
+    needs: lab
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Verify every report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/verify_reports.sh

@@ -1,0 +1,6 @@
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+Python 3.12.10
+d4f152f2a753c94e0e7935c8ebbe6b2609979e1df7898422b577d0076383d08b  /Library/Frameworks/Python.framework/Versions/3.12/bin/python

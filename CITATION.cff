@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software or its reference data, please cite it."
+type: software
+title: "SAD-IDT Laboratory: a two-core high-precision checker for Poisson maximum-likelihood fits of exponential decay"
+version: 1.0.0
+license: Apache-2.0
+authors:
+  - family-names: Sadovnikov
+    given-names: Aleksei
+    orcid: "https://orcid.org/0009-0002-2167-8737"
+    affiliation: Independent researcher
+repository-code: "https://github.com/alekssad83/sad-idt-laboratory"
+keywords:
+  - Poisson regression
+  - maximum likelihood
+  - exponential decay
+  - numerical accuracy
+  - reproducibility
+  - reference data
+abstract: "A command-line checker for the Poisson maximum-likelihood fit of a single exponential decay to count data. Two separately implemented numerical cores, one in 50-digit decimal arithmetic and one with exact fractions and guaranteed intervals, must agree or the program refuses. Includes 20 reference data sets, a comparison with R, statsmodels, SciPy and iminuit, and a list of known limitations. Results are not certified."

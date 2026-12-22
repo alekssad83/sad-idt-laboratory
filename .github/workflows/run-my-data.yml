@@ -1,0 +1,56 @@
+name: run-my-data
+# Use this in YOUR copy (fork) of the repository.
+# In a public repository your data and results are visible to everyone.
+on:
+  workflow_dispatch:
+    inputs:
+      table:
+        description: "CSV file with the columns t,y"
+        default: my-data/example.csv
+        required: true
+      unit:
+        description: "Time unit, for example day"
+        default: day
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: macos-15-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - name: Install Laboratory 1.0
+        run: bash addon/setup_lab.sh "$(python -c 'import sys; print(sys.executable)')" "$HOME/lab10"
+      - name: Run and check the report
+        env:
+          TABLE: ${{ inputs.table }}
+          UNIT: ${{ inputs.unit }}
+        run: |
+          mkdir "$HOME/out"
+          python tools/csv_to_job.py "$TABLE" "$HOME/out/job.json" --unit "$UNIT"
+          CODE=0
+          "$HOME/lab10/lab" run "$HOME/out/job.json" --report-root "$HOME/out/report" > "$HOME/out/answer.json" 2> "$HOME/out/refusal.json" || CODE=$?
+          echo "Laboratory exit code: $CODE"
+          if [ -d "$HOME/out/report" ]; then
+            "$HOME/lab10/lab" verify "$HOME/out/report"
+            python tools/show_result.py "$HOME/out/report" | tee "$HOME/out/summary.txt"
+          else
+            echo "No report was created. Reason given by the program:"
+            cat "$HOME/out/refusal.json"
+          fi
+          test "$CODE" -ne 2
+      - name: Pack results
+        if: ${{ always() }}
+        run: tar -czf my-result.tar.gz -C "$HOME" out
+      - uses: actions/upload-artifact@v7
+        if: ${{ always() }}
+        with:
+          name: my-result
+          path: my-result.tar.gz

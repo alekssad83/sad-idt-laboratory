@@ -1,0 +1,145 @@
+case	n	tool	status	lambda	lnA	se_lambda	flags	warnings	error	seconds
+CRD-L1-01	13	statsmodels_GLM	OK	0.03201682967176365	13.124387957828077	2.9392634888547784e-05	converged=True			1.0487
+CRD-L1-01	13	iminuit_MIGRAD	OK	0.032016931598421394	13.124388920610802	2.9392196790074002e-05	valid=True; edm=7.45e-06			0.0063
+CRD-L1-01	13	scipy_minimize	OK	0.0320168158980183	13.124387545646401		success=False; nit=10; Desired error not necessarily achieved due to precision loss.			0.0023
+CRD-L1-01	13	scipy_curve_fit_LSQ	OK	0.0320135746401517	13.124283333467643	1.7368016281444553e-05	МНК без весов (другой метод)			0.0003
+CRD-L1-02	11	statsmodels_GLM	OK	0.20323424063082324	6.9178084144590155	0.005078419503730472	converged=True			0.0009
+CRD-L1-02	11	iminuit_MIGRAD	OK	0.20323181210991265	6.9178087580794765	0.005078316341750019	valid=True; edm=2.68e-07			0.0004
+CRD-L1-02	11	scipy_minimize	OK	0.20323424599326778	6.91780846591793		success=False; nit=10; Desired error not necessarily achieved due to precision loss.			0.0013
+CRD-L1-02	11	scipy_curve_fit_LSQ	OK	0.20450395101854382	6.921025865285456	0.004396569399343008	МНК без весов (другой метод)			0.0002
+CRD-L1-03	25	statsmodels_GLM	OK	0.04996333835162325	9.903347494495756	0.00018215082954922026	converged=True			0.0009
+CRD-L1-03	25	iminuit_MIGRAD	OK	0.04996280298314873	9.903339038451541	0.00018214717089933257	valid=True; edm=4.36e-06			0.0005
+CRD-L1-03	25	scipy_minimize	OK	0.04996332589169597	9.903347363559195		success=True; nit=10; Optimization terminated successfully.			0.0016
+CRD-L1-03	25	scipy_curve_fit_LSQ	OK	0.04986232630441688	9.902202009762554	0.00019706155218907246	МНК без весов (другой метод)			0.0001
+CRD-L1-04	8	statsmodels_GLM	OK	0.030028366657926964	11.512306478403893	0.00010675395725169256	converged=True			0.0007
+CRD-L1-04	8	iminuit_MIGRAD	OK	0.03002830259445231	11.512303803493019	0.00010675232514844198	valid=True; edm=1.54e-06			0.0004
+CRD-L1-04	8	scipy_minimize	OK	0.030028358051351633	11.51230643702761		success=False; nit=8; Desired error not necessarily achieved due to precision loss.			0.0040
+CRD-L1-04	8	scipy_curve_fit_LSQ	OK	0.029888462395068174	11.511467048734234	0.00020427967211190533	МНК без весов (другой метод)			0.0001
+CRD-L1-05	30	statsmodels_GLM	OK	1.0959910099904995	6.224085853778658	0.02133914941170828	converged=True			0.0007
+CRD-L1-05	30	iminuit_MIGRAD	OK	1.0959781192792217	6.224073957052324	0.021338814587066535	valid=True; edm=1.94e-07			0.0004
+CRD-L1-05	30	scipy_minimize	OK	1.0959909619858115	6.224085783843576		success=False; nit=9; Desired error not necessarily achieved due to precision loss.			0.0013
+CRD-L1-05	30	scipy_curve_fit_LSQ	OK	1.1042647219671662	6.2287786583615885	0.015945783892996314	МНК без весов (другой метод)			0.0001
+CRD-L1-06	12	statsmodels_GLM	OK	0.6920442744454456	13.815329129935995	0.0005034960245594132	converged=True			0.0009
+CRD-L1-06	12	iminuit_MIGRAD	OK	0.6920442398626968	13.815328151336123	0.0005034874724372183	valid=True; edm=8.94e-07			0.0005
+CRD-L1-06	12	scipy_minimize	OK	0.6920442725005744	13.815329113155524		success=False; nit=15; Desired error not necessarily achieved due to precision loss.			0.0020
+CRD-L1-06	12	scipy_curve_fit_LSQ	OK	0.6933378036237913	13.816080453203345	0.000536263315912732	МНК без весов (другой метод)			0.0002
+CRD-L2-01	40	statsmodels_GLM	OK	0.1508362085961701	2.9039034972650613	0.013864768068522042	converged=True			0.0008
+CRD-L2-01	40	iminuit_MIGRAD	OK	0.15086797231839089	2.9041849656388763	0.013866116317916642	valid=True; edm=3.14e-06			0.0004
+CRD-L2-01	40	scipy_minimize	OK	0.15083619269743417	2.9039033871460465		success=True; nit=9; Optimization terminated successfully.			0.0011
+CRD-L2-01	40	scipy_curve_fit_LSQ	OK	0.14248091806766824	2.861312402402981	0.01205186995842786	МНК без весов (другой метод)			0.0002
+CRD-L2-02	60	statsmodels_GLM	OK	0.0422349946918445	1.4614558677966514	0.006825714733779038	converged=True			0.0007
+CRD-L2-02	60	iminuit_MIGRAD	OK	0.04222254256034805	1.4612787967344394	0.0068248995456085424	valid=True; edm=1.77e-06			0.0004
+CRD-L2-02	60	scipy_minimize	OK	0.042234979467296714	1.4614556302592863		success=True; nit=7; Optimization terminated successfully.			0.0010
+CRD-L2-02	60	scipy_curve_fit_LSQ	OK	0.03633484780164436	1.3742629083710163	0.006474463363422511	МНК без весов (другой метод)			0.0001
+CRD-L2-03	21	statsmodels_GLM	OK	0.001222017529712162	6.891989422181561	0.0011556676238475756	converged=True			0.0006
+CRD-L2-03	21	iminuit_MIGRAD	OK	0.0012228447564802158	6.892005985771702	0.0011556432454831226	valid=True; edm=9.64e-07			0.0004
+CRD-L2-03	21	scipy_minimize	OK	0.0012220116335007441	6.891989442929814		success=True; nit=9; Optimization terminated successfully.			0.0017
+CRD-L2-03	21	scipy_curve_fit_LSQ	OK	0.0012105803967547377	6.8918758149518276	0.0011736252559932186	МНК без весов (другой метод)			0.0001
+CRD-L2-04	15	statsmodels_GLM	OK	1.9892140333448352	9.2178294195437	0.01638867763711527	converged=True			0.0011
+CRD-L2-04	15	iminuit_MIGRAD	OK	1.98914949809603	9.217803464533779	0.01638794990668254	valid=True; edm=8.15e-06			0.0005
+CRD-L2-04	15	scipy_minimize	OK	1.9892141661566398	9.217829471994701		success=False; nit=12; Desired error not necessarily achieved due to precision loss.			0.0042
+CRD-L2-04	15	scipy_curve_fit_LSQ	OK	1.976861822785857	9.21599422375287	0.007365640767741949	МНК без весов (другой метод)			0.0002
+CRD-L2-05	17	statsmodels_GLM	OK	0.4130979393518032	8.027770015903922	0.004478528224266492	converged=True			0.0008
+CRD-L2-05	17	iminuit_MIGRAD	OK	0.4130951133360825	8.0277773722461	0.004478778879545673	valid=True; edm=9.63e-07			0.0005
+CRD-L2-05	17	scipy_minimize	OK	0.41309789794232066	8.027769933885853		success=False; nit=9; Desired error not necessarily achieved due to precision loss.			0.0035
+CRD-L2-05	17	scipy_curve_fit_LSQ	OK	0.411325765150421	8.02611479800196	0.00399155315816987	МНК без весов (другой метод)			0.0002
+CRD-L2-06	500	statsmodels_GLM	OK	0.010086364403558961	5.319885110822428	7.766118202294045e-05	converged=True			0.0010
+CRD-L2-06	500	iminuit_MIGRAD	OK	0.010086410513619642	5.3198941068222885	7.766048332234176e-05	valid=True; edm=3.9e-07			0.0005
+CRD-L2-06	500	scipy_minimize	OK	0.01008634848716839	5.319883627348647		success=False; nit=9; Desired error not necessarily achieved due to precision loss.			0.0015
+CRD-L2-06	500	scipy_curve_fit_LSQ	OK	0.009880807484813105	5.306302183092527	8.0423592702288e-05	МНК без весов (другой метод)			0.0002
+CRD-L2-07	20	statsmodels_GLM	OK	0.020143856200069817	9.210026926828586	9.600284405665189e-05	converged=True			0.0007
+CRD-L2-07	20	iminuit_MIGRAD	OK	0.02014388700758422	9.210027475710259	9.600178590084495e-05	valid=True; edm=5.16e-08			0.0004
+CRD-L2-07	20	scipy_minimize	OK	0.020143848189112096	9.210026881660843		success=False; nit=10; Desired error not necessarily achieved due to precision loss.			0.0048
+CRD-L2-07	20	scipy_curve_fit_LSQ	OK	0.020180863920179815	9.210335067241934	0.00022177311664232636	МНК без весов (другой метод)			0.0002
+CRD-L3-01	20	statsmodels_GLM	OK	0.04936625704840357	49375.46172639786	0.0004936174665680553	converged=True			0.0006
+CRD-L3-01	20	iminuit_MIGRAD	OK	4.750227758791585e-10	8.776363716561056	4.3954525819517455e-08	valid=True; edm=4.22e-05	RuntimeWarning: overflow encountered in exp		0.0007
+CRD-L3-01	20	scipy_minimize	OK	0.05263157894736842	8.776043597199315		success=False; nit=0; Desired error not necessarily achieved due to precision loss.	RuntimeWarning: overflow encountered in exp | RuntimeWarning: invalid value encountered in subtract		0.0008
+CRD-L3-01	20	scipy_curve_fit_LSQ	OK	0.05263157894736842	9.20029003612268	nan	МНК без весов (другой метод)	OptimizeWarning: Covariance of the parameters could not be estimated		0.0001
+CRD-L3-02	20	statsmodels_GLM	OK	0.04906678724642874	58.270445068641166	0.0004931445243097868	converged=True			0.0006
+CRD-L3-02	20	iminuit_MIGRAD	OK	0.049067293090968606	58.270951440993045	0.0004853861343667581	valid=True; edm=1.29e-06			0.0007
+CRD-L3-02	20	scipy_minimize	OK	0.05263157894736842	8.777385868925403		success=False; nit=0; Desired error not necessarily achieved due to precision loss.	RuntimeWarning: overflow encountered in exp | RuntimeWarning: invalid value encountered in subtract		0.0009
+CRD-L3-02	20	scipy_curve_fit_LSQ	OK	0.05263157894736842	9.21064032698518	nan	МНК без весов (другой метод)	OptimizeWarning: Covariance of the parameters could not be estimated		0.0001
+CRD-L3-03	12	statsmodels_GLM	ERROR					RuntimeWarning: invalid value encountered in divide | RuntimeWarning: invalid value encountered in subtract	ValueError: The first guess on the deviance function returned a nan.  This could be a boundary  problem and should be reported.	0.0002
+CRD-L3-03	12	iminuit_MIGRAD	OK	0.09090909090909091	0.0	nan	valid=False; edm=nan	RuntimeWarning: invalid value encountered in multiply | RuntimeWarning: invalid value encountered in reduce		0.0036
+CRD-L3-03	12	scipy_minimize	OK	0.09090909090909091	0.0		success=False; nit=0; NaN result encountered.	RuntimeWarning: invalid value encountered in multiply | RuntimeWarning: invalid value encountered in reduce		0.0002
+CRD-L3-03	12	scipy_curve_fit_LSQ	ERROR						ValueError: array must not contain infs or NaNs	0.0000
+CRD-L3-04	12	statsmodels_GLM	OK	0.10000000587667635	34.538776416940806	3.502669728799463e-09	converged=False			0.0062
+CRD-L3-04	12	iminuit_MIGRAD	OK	0.10000001431230127	34.53877645619966	nan	valid=False; edm=nan			0.0037
+CRD-L3-04	12	scipy_minimize	OK	0.10000004139045644	34.5387766255498		success=True; nit=8; Optimization terminated successfully.			0.0011
+CRD-L3-04	12	scipy_curve_fit_LSQ	OK	0.10000000449528919	34.53877641173857	5.7375343095763596e-09	МНК без весов (другой метод)			0.0002
+CRD-L3-05	3000	statsmodels_GLM	OK	0.0010008627543299916	3.9042267029737077	6.492015026488006e-06	converged=True			0.0018
+CRD-L3-05	3000	iminuit_MIGRAD	OK	0.0010008536135777649	3.9042325221673644	6.491671541470912e-06	valid=True; edm=5.3e-06			0.0007
+CRD-L3-05	3000	scipy_minimize	OK	0.0010008454898985165	3.9042125963923207		success=False; nit=9; Desired error not necessarily achieved due to precision loss.			0.0045
+CRD-L3-05	3000	scipy_curve_fit_LSQ	OK	0.0010087575185781278	3.9092319496520354	7.4600641664056786e-06	МНК без весов (другой метод)			0.0004
+CRD-L3-06	30	statsmodels_GLM	OK	0.3829466057514339	0.80069027215611	0.14572581105926585	converged=True			0.0009
+CRD-L3-06	30	iminuit_MIGRAD	OK	0.3827739987254257	0.8011980949970873	0.14559225225665873	valid=True; edm=3.4e-06			0.0006
+CRD-L3-06	30	scipy_minimize	OK	0.38294686510591514	0.800691304682148		success=True; nit=13; Optimization terminated successfully.			0.0015
+CRD-L3-06	30	scipy_curve_fit_LSQ	OK	0.37353937232266426	0.7806401885679688	0.06697778976521264	МНК без весов (другой метод)			0.0002
+CRD-L3-07	16	statsmodels_GLM	OK	0.2999997697273512	13.815510161863635	0.0001714895812587868	converged=True			0.0007
+CRD-L3-07	16	iminuit_MIGRAD	OK	0.3000010641709537	13.815515551612934	0.00017148657721908456	valid=True; edm=3.51e-05			0.0005
+CRD-L3-07	16	scipy_minimize	OK	0.299999762043638	13.81551019627367		success=True; nit=10; Optimization terminated successfully.			0.0014
+CRD-L3-07	16	scipy_curve_fit_LSQ	OK	0.29999995134997	13.81551053683787	1.141211347410212e-07	МНК без весов (другой метод)			0.0002
+E3-01	12	statsmodels_GLM	OK	0.031794090228110757	13.076033838353993	3.1853737876651654e-05	converged=True			0.0008
+E3-01	12	iminuit_MIGRAD	OK	0.031794182805640385	13.076035435755562	3.18532342400037e-05	valid=True; edm=4.37e-06			0.0005
+E3-01	12	scipy_minimize	OK	0.0317940771431632	13.076033506637083		success=False; nit=12; Desired error not necessarily achieved due to precision loss.			0.0026
+E3-01	12	scipy_curve_fit_LSQ	OK	0.0379120739326629	13.150458881973417	0.0030944566392642355	МНК без весов (другой метод)			0.0003
+E3-02	12	statsmodels_GLM	OK	0.03156778799022891	13.071963503815343	3.1646502669008965e-05	converged=True			0.0011
+E3-02	12	iminuit_MIGRAD	OK	0.031567833385212386	13.071963496369156	3.164599422752618e-05	valid=True; edm=1.73e-06			0.0007
+E3-02	12	scipy_minimize	OK	0.031567777112005424	13.071963298576915		success=False; nit=11; Desired error not necessarily achieved due to precision loss.			0.0036
+E3-02	12	scipy_curve_fit_LSQ	OK	0.037910126589257555	13.150445547993442	0.0030944879215360046	МНК без весов (другой метод)			0.0002
+E3-03	12	statsmodels_GLM	ERROR						ValueError: The first guess on the deviance function returned a nan.  This could be a boundary  problem and should be reported.	0.0002
+E3-03	12	iminuit_MIGRAD	OK	0.005291005291005291	0.0	nan	valid=False; edm=nan			0.0036
+E3-03	12	scipy_minimize	OK	0.005291005291005291	0.0		success=False; nit=0; NaN result encountered.			0.0002
+E3-03	12	scipy_curve_fit_LSQ	ERROR						ValueError: array must not contain infs or NaNs	0.0000
+E3-04	12	statsmodels_GLM	ERROR					RuntimeWarning: invalid value encountered in divide | RuntimeWarning: invalid value encountered in subtract	ValueError: The first guess on the deviance function returned a nan.  This could be a boundary  problem and should be reported.	0.0002
+E3-04	12	iminuit_MIGRAD	OK	0.005291005291005291	0.0	nan	valid=False; edm=nan			0.0036
+E3-04	12	scipy_minimize	OK	0.005291005291005291	0.0		success=False; nit=0; NaN result encountered.	RuntimeWarning: invalid value encountered in subtract		0.0002
+E3-04	12	scipy_curve_fit_LSQ	ERROR						ValueError: array must not contain infs or NaNs	0.0000
+E3-05	0	statsmodels_GLM	ERROR						ValueError: zero-size array to reduction operation maximum which has no identity	0.0001
+E3-05	0	iminuit_MIGRAD	OK	1.0	0.0	0.0	valid=False; edm=nan			0.0014
+E3-05	0	scipy_minimize	OK	1.0	0.0		success=True; nit=0; Optimization terminated successfully.			0.0002
+E3-05	0	scipy_curve_fit_LSQ	ERROR						ValueError: `ydata` must not be empty!	0.0000
+E3-06	2	statsmodels_GLM	OK	0.05546634210707094	13.19932441854046	0.00017316996959168188	converged=True	RuntimeWarning: divide by zero encountered in scalar divide | PerfectSeparationWarning: Perfect separation or prediction detected, parameter may not be identified		0.0008
+E3-06	2	iminuit_MIGRAD	OK	0.055466570500243506	13.199325316531173	0.000173167065480156	valid=True; edm=8.74e-07			0.0004
+E3-06	2	scipy_minimize	OK	0.05546633119094006	13.199324362128122		success=False; nit=8; Desired error not necessarily achieved due to precision loss.			0.0012
+E3-06	2	scipy_curve_fit_LSQ	OK	0.05546634210707117	13.199324418540456	nan	МНК без весов (другой метод)	OptimizeWarning: Covariance of the parameters could not be estimated		0.0002
+E3-07	12	statsmodels_GLM	ERROR					RuntimeWarning: invalid value encountered in divide	ValueError: The first guess on the deviance function returned a nan.  This could be a boundary  problem and should be reported.	0.0002
+E3-07	12	iminuit_MIGRAD	OK	0.04088503411025162	-11.621586254974927	10.020976809517288	valid=True; edm=1.03e-05			0.0005
+E3-07	12	scipy_minimize	OK	0.8624647449074381	-12.01449932573134		success=True; nit=18; Optimization terminated successfully.			0.0018
+E3-07	12	scipy_curve_fit_LSQ	OK	0.0052910052941003505	-42.752688947621245	9.151402672980942e-12	МНК без весов (другой метод)			0.0001
+E3-08	12	statsmodels_GLM	OK	0.4360216005827651	6.905679331939319	0.0009762575137915447	converged=False			0.0062
+E3-08	12	iminuit_MIGRAD	OK	1.3797476742840895	6.907737976937309	5.113626038870197	valid=True; edm=1.94e-07	RuntimeWarning: overflow encountered in exp		0.0010
+E3-08	12	scipy_minimize	OK	1.4364756215589969	6.907755512559378		success=False; nit=34; Desired error not necessarily achieved due to precision loss.			0.0070
+E3-08	12	scipy_curve_fit_LSQ	ERROR						RuntimeError: Optimal parameters not found: Number of calls to function has reached maxfev = 600.	0.0018
+E3-09	12	statsmodels_GLM	OK	-0.024265605001904077	8.52236812711959	2.2032158032135418e-05	converged=True			0.0008
+E3-09	12	iminuit_MIGRAD	OK	-0.0242655837183976	8.522371719033274	2.2031736681733014e-05	valid=True; edm=5.05e-07			0.0007
+E3-09	12	scipy_minimize	OK	-0.024265718145024283	8.522350356632964		success=False; nit=13; Desired error not necessarily achieved due to precision loss.			0.0020
+E3-09	12	scipy_curve_fit_LSQ	OK	-0.026645302457545348	8.102214469871825	0.0027674234680802206	МНК без весов (другой метод)			0.0003
+E3-10	12	statsmodels_GLM	OK	-1.0408340855860843e-17	4.605170185988091	0.0004784255469885724	converged=True	PerfectSeparationWarning: Perfect separation or prediction detected, parameter may not be identified		0.0004
+E3-10	12	iminuit_MIGRAD	OK	1.0857882452801276e-07	4.605194246226736	0.0004783941205384517	valid=True; edm=1.54e-07			0.0005
+E3-10	12	scipy_minimize	OK	-1.7144671219443003e-08	4.605169278432608		success=False; nit=8; Desired error not necessarily achieved due to precision loss.			0.0018
+E3-10	12	scipy_curve_fit_LSQ	OK	-5.356804038334093e-11	4.60517018128327	7.43389025517772e-12	МНК без весов (другой метод)			0.0002
+E3-11	5	statsmodels_GLM	OK	0.693147180559944	6.931471805599451	0.02077755386077494	converged=True	PerfectSeparationWarning: Perfect separation or prediction detected, parameter may not be identified		0.0007
+E3-11	5	iminuit_MIGRAD	OK	0.6931492713842774	6.931475904837823	0.02077729761076325	valid=True; edm=1.05e-08			0.0005
+E3-11	5	scipy_minimize	OK	0.6931471384584043	6.93147178319918		success=False; nit=6; Desired error not necessarily achieved due to precision loss.			0.0039
+E3-11	5	scipy_curve_fit_LSQ	OK	0.6931471805599452	6.931471805599453	1.1734845491330907e-16	МНК без весов (другой метод)			0.0002
+E3-12	12	statsmodels_GLM	ERROR					RuntimeWarning: invalid value encountered in divide | RuntimeWarning: invalid value encountered in subtract	ValueError: The first guess on the deviance function returned a nan.  This could be a boundary  problem and should be reported.	0.0002
+E3-12	12	iminuit_MIGRAD	OK	0.005291005291005291	0.0	nan	valid=False; edm=nan	RuntimeWarning: invalid value encountered in multiply		0.0037
+E3-12	12	scipy_minimize	OK	0.005291005291005291	0.0		success=False; nit=0; NaN result encountered.	RuntimeWarning: invalid value encountered in multiply		0.0002
+E3-12	12	scipy_curve_fit_LSQ	ERROR						ValueError: array must not contain infs or NaNs	0.0000
+E3-13	12	statsmodels_GLM	OK	0.03156786180009856	13.071964792134331	3.1646570883631446e-05	converged=True			0.0008
+E3-13	12	iminuit_MIGRAD	OK	0.03156790719805656	13.071964784768895	3.164604522229436e-05	valid=True; edm=1.73e-06			0.0005
+E3-13	12	scipy_minimize	OK	0.031567853743878	13.071964746578672		success=False; nit=10; Desired error not necessarily achieved due to precision loss.			0.0045
+E3-13	12	scipy_curve_fit_LSQ	OK	0.03791012789086688	13.15044555694671	0.003094487505577523	МНК без весов (другой метод)			0.0002
+E3-14	12	statsmodels_GLM	OK	0.03156786180009862	13.071964792134336	3.164657088363178e-05	converged=True			0.0008
+E3-14	12	iminuit_MIGRAD	OK	0.03156790719807011	13.071964784768735	3.1646045214580474e-05	valid=True; edm=1.73e-06			0.0005
+E3-14	12	scipy_minimize	OK	0.031567849758903734	13.071964522135438		success=False; nit=10; Desired error not necessarily achieved due to precision loss.			0.0031
+E3-14	12	scipy_curve_fit_LSQ	OK	0.037910127821744063	13.150445556386334	0.003094487530435532	МНК без весов (другой метод)			0.0002
+E3-15	13	statsmodels_GLM	OK	0.03148659498590423	13.070544802753716	3.083176980507335e-05	converged=True			0.0008
+E3-15	13	iminuit_MIGRAD	OK	0.03148671634601235	13.070549033332828	3.0831287725175544e-05	valid=True; edm=9.13e-06			0.0005
+E3-15	13	scipy_minimize	OK	0.031486588352343206	13.070544845731934		success=False; nit=11; Desired error not necessarily achieved due to precision loss.			0.0037
+E3-15	13	scipy_curve_fit_LSQ	OK	0.03790484754342823	13.15040979972913	0.0029506165226850125	МНК без весов (другой метод)			0.0002
+E3-16	12	statsmodels_GLM	OK	0.03156786180009864	9.915178612124475	3.1646570883631514e-05	converged=True			0.0008
+E3-16	12	iminuit_MIGRAD	OK	0.03156758918583535	9.915196763284479	3.167033622810208e-05	valid=True; edm=4.29e-05			0.0005
+E3-16	12	scipy_minimize	OK	0.03156779413283453	9.915183865832857		success=False; nit=10; Desired error not necessarily achieved due to precision loss.			0.0036
+E3-16	12	scipy_curve_fit_LSQ	OK	0.03791010416004962	9.359434961876584	0.0030944777467304726	МНК без весов (другой метод)			0.0002

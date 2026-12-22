@@ -1,0 +1,17 @@
+id	kind	description	lab_expected	job_bytes	job_sha256
+E3-01	негодный	отрицательный счёт (−5 вместо 1343)	INVALID_INPUT, код 2	263	7d039fc1924a188d7b8ce4e952c58c1387062bc1d1caea803683bbb2650c1a26
+E3-02	негодный	дробный счёт 2764.5	INVALID_INPUT, код 2	267	1c439f0a9fdcd95c831e7f4d7efc4073ae21c36386173501b163f0f2d3b5e208
+E3-03	негодный	пропуск значения (NaN) в счётах	INVALID_INPUT (неверный JSON), код 2, отчёт не создаётся	263	f88af9862d76b2b5580e62ae2b9163a6ec73dd99bc23c49eeac8b09bd412962b
+E3-04	негодный	бесконечный счёт (Infinity)	INVALID_INPUT (неверный JSON), код 2	268	4a458beff0c5acb0e2d497599ad70500f637ff13de6a170b66832293bdc42274
+E3-05	негодный	пустые массивы	INVALID_INPUT, код 2	130	0bba60d476e7a8ebaf231c53319054fd31ca8d0b035ec48f924c712766308bd3
+E3-06	негодный	только две точки	не ORDINARY_PASS (нужно ≥ 3 точек), код 1 или 2	151	422302cbbba144e9968d041c0e58db85f937129cd57a90aa03717cc7ab32a7db
+E3-07	негодный	все счёты равны нулю	не ORDINARY_PASS (сумма должна быть > 0), код 1 или 2	216	e43b422b4770cc18c745d51857a5cc99e993da7ee1e437844f88c19a19d77aac
+E3-08	вырожденный	события только в первый момент (остальные нули)	не ORDINARY_PASS (конечной оценки нет), код 1 или 2	219	265b1c054ce3a4c714574d803c18d9925a0ffa9e07260c0e127df37f567bee71
+E3-09	вне модели	рост вместо распада	NOT_DEMONSTRATED, OUT_OF_DECAY_DOMAIN, код 1	265	eb610e70ce52f0a582f0e11ac3e2e160612ee759ca5589b39ba35d3e45a7acfe
+E3-10	вне модели	постоянные счёты (100 везде)	NOT_DEMONSTRATED, OUT_OF_DECAY_DOMAIN (граница λ = 0), код 1	240	a5a169b1f82a6d935f4eb04da95277f2444b723566a27cd1ef9b02574f4173ba
+E3-11	вырожденный	точная экспонента 1024·2^(−t), χ² = 0	ZERO_CHI2 → NOT_DEMONSTRATED или FAIL, код 1	168	bd0af6559eb125d4f15c48917a0f0e824efa5b66aeb4a685e417df8aaa04deda
+E3-12	за лимитом	счёт 2^5000 (больше лимита 4096 бит)	RESOURCE_LIMIT_EXCEEDED, код 2	1765	b4be83d274114ddbc2e62547335c272a4133d691334c077db5758c18f60b0d06
+E3-13	формат	время с экспонентой "1.4E1"	INVALID_INPUT, код 2	268	ae73ab6fc5a855d73fc8504c18d215fef1e784a9fbbdaa09f6431071079f7f38
+E3-14	годный	контроль: время не по порядку	ORDINARY_PASS, λ как у MEL001	265	740c8fa60e7d9386b264c0c7897d003871303b75de03114d4ed8c18660dd8c80
+E3-15	годный	контроль: повтор момента времени (два измерения в t = 170)	ORDINARY_PASS	276	6c67115a64fdec3d7db65c82a90bb0330a65ca4c727d2777a644b1fe99027817
+E3-16	годный	контроль: отрицательные моменты времени (сдвиг на −100)	ORDINARY_PASS, λ как у MEL001	267	bee6475901f3747b5264e52e7820767bec5f483ad961cf51439ec0a18474cbef

@@ -1,0 +1,5 @@
+case	n	method	intercept	intercept_se	slope	slope_se	digits_after_point_intercept	digits_after_point_slope	printed_in
+ELEPHANTS	41	Poisson maximum likelihood	-1.58201	0.54462	0.06869	0.01375	5	5	https://www.utstat.toronto.edu/~guerzhoy/303/lec/lec7/poisson_elephants.html
+CRABS	173	Poisson maximum likelihood	-3.30476	0.54224	0.16405	0.01997	5	5	https://www.math.ttu.edu/~atrindad/stat5302-5303/Lectures/U9.3-LogisticRegressionExample.pdf
+HOUSEHOLDS	1500	Poisson maximum likelihood	1.549942	0.0502754	-0.004706	0.0009363	6	6	https://bookdown.org/roback/bookdown-BeyondMLR/ch-poissonreg.html
+XRAY	15	straight line through ln y	5.97316	0.05978	-0.21843	0.00657	5	5	https://stats.oarc.ucla.edu/sas/examples/chp/regression-analysis-byexample-by-chatterjee-hadi-and-pricechapter-6-transformation-of-variables/

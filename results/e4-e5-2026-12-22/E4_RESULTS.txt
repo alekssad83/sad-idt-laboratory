@@ -1,0 +1,31 @@
+ELEPHANTS  exit=0 status=ORDINARY_PASS domain=OK n=41
+  method in the source: Poisson maximum likelihood
+  slope b     : 0.06869280931209349044405498031755015425828429796031 | printed 0.06869 | rounded 0.06869 | SAME
+  intercept a : -1.5820079635262289919767217527328759739884434134875 | printed -1.58201 | rounded -1.58201 | SAME
+  (b - printed b) / printed SE: 0.000
+  chi2/(n-2)  : 1.1573
+  verify      : PASS
+
+CRABS  exit=0 status=ORDINARY_PASS domain=OK n=173
+  method in the source: Poisson maximum likelihood
+  slope b     : 0.16404508717492316860458768038271716333732543603367 | printed 0.16405 | rounded 0.16405 | SAME
+  intercept a : -3.3047572399319431854680074403859120924441956986149 | printed -3.30476 | rounded -3.30476 | SAME
+  (b - printed b) / printed SE: -0.000
+  chi2/(n-2)  : 3.1822
+  verify      : PASS
+
+HOUSEHOLDS  exit=0 status=ORDINARY_PASS domain=OK n=1500
+  method in the source: Poisson maximum likelihood
+  slope b     : -0.0047058812694578308563400303284021693095252939971008 | printed -0.004706 | rounded -0.004706 | SAME
+  intercept a : 1.5499422252862452974411865711310835141632336544834 | printed 1.549942 | rounded 1.549942 | SAME
+  (b - printed b) / printed SE: 0.000
+  chi2/(n-2)  : 1.5136
+  verify      : PASS
+
+XRAY  exit=0 status=ORDINARY_PASS domain=OK n=15
+  method in the source: straight line through ln y
+  slope b     : -0.21892003764267430457359582221699412900125195795116 | printed -0.21843 | rounded -0.21892 | DIFFERENT
+  intercept a : 5.9817717918771994994983077140595736507811428773029 | printed 5.97316 | rounded 5.98177 | DIFFERENT
+  (b - printed b) / printed SE: -0.075
+  chi2/(n-2)  : 1.5131
+  verify      : PASS

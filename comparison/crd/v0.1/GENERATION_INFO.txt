@@ -1,0 +1,5 @@
+generated_by: crd_generate_001.py
+python: 3.13.18 
+numpy: 2.5.3 
+platform: Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39 
+date: 2026-12-02 (Claude chat sandbox)

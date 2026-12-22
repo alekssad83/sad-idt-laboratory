@@ -1,0 +1,17 @@
+{
+  "$id": "https://idt.invalid/schemas/laboratory-1.0-job.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "format_version": {
+      "const": "1.0",
+      "type": "string"
+    }
+  },
+  "required": [
+    "format_version"
+  ],
+  "title": "IDT Laboratory 1.0 job",
+  "type": "object"
+}
+

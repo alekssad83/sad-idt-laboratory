@@ -1,0 +1,4 @@
+...............                                                          [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_t3_reference_product.py:211: ARCHIVED_REPLAY=BLOCKED: local archive is unavailable
+662 passed, 1 skipped in 76.85s (0:01:16)

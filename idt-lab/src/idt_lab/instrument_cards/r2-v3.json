@@ -1,0 +1,30 @@
+{
+  "format_version": "1.0",
+  "instrument_id": "r2-v3",
+  "implementation_status": "IMPLEMENTED",
+  "live_execution_status": "NOT_AUTHORIZED",
+  "role": "REFERENCE_INSTRUMENT",
+  "scientific_classification": "NON_NORMATIVE",
+  "certification": "NOT_NORMATIVE",
+  "source": {
+    "module": "r2_reference_v3",
+    "sha256": "76db9ce807f17f3954913db44d1e0a357395b285f900a58d4d4f7f042eb59c26"
+  },
+  "input_binding": "t3-worker-1 canonical admitted projection SHA-256",
+  "sealed_reference": {
+    "case_id": "TA-P1",
+    "current_execution_worker_sha256": "30f24b777e3799d7fa199a8ac52c573cdd2e9c50859e5e5e6c74c72d26c2330a",
+    "historical_source": "IDT_ARCHIVE/K9/T3_R2_FIRST_LIVE_038_20261103/TA-P1.scientific_result.json",
+    "historical_source_worker_sha256": "deefa7485d90f72779bf3b140ffcb1bec7b1d1e08d0a4459e778e503024e536a",
+    "input_sha256": "aab150a89ec9544d3db373a98877982642ce62b71a9cecf6b749280ae50adc5e",
+    "resource": "r2-v3-ta-p1-sealed.json",
+    "scientific_result_sha256": "2b3bbf5c48d0f79803a0d975ac87356e635777253587971f5ea426d3fd34cac7",
+    "status": "HISTORICAL_NON_NORMATIVE"
+  },
+  "limitations": [
+    "Live R2 execution is not authorized by T3 v1.2.",
+    "R2 is NON_NORMATIVE and cannot assign Laboratory trust or VERIFIED.",
+    "ADD-1 remains open and arbitrary live inputs remain disabled.",
+    "The sealed TA-P1 resource reproduces historical evidence; it is not a new execution."
+  ]
+}

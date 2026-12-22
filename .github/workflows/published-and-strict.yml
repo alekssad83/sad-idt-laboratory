@@ -1,0 +1,75 @@
+name: published-and-strict
+# Protocol: comparison/PROTOCOL_E4_E5.md
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  linux:
+    name: E5 strict settings, and E4 data
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - name: Files match the manifest
+        run: sha256sum --quiet -c MANIFEST_SHA256.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.6.2"
+      - name: Install
+        run: |
+          python -m pip install --quiet numpy==2.5.5 scipy==1.18.1 statsmodels==0.15.0 iminuit==2.33.0 mpmath==1.4.1 scikit-learn==1.10.0 pandas==3.1.2 pyreadr==0.5.9
+          mkdir out
+          python -m pip freeze > out/pip-freeze.txt
+      - name: E4 data
+        run: python comparison/published/prepare_jobs.py jobs | tee out/e4-data.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: e4-jobs
+          path: jobs/
+      - name: E5 strict settings
+        if: ${{ !cancelled() }}
+        run: |
+          python comparison/strict/strict_tools.py comparison/crd/v0.1 out/STRICT_PY.tsv
+          Rscript comparison/strict/strict_r.R comparison/crd/v0.1 out/STRICT_R.tsv
+          python comparison/strict/digits.py comparison/REFERENCE_V2.tsv out/STRICT_R.tsv out/STRICT_PY.tsv | tee out/E5_DIGITS.txt
+      - uses: actions/upload-artifact@v7
+        if: ${{ always() }}
+        with:
+          name: e5-results
+          path: out/
+
+  mac:
+    name: E4 Laboratory against printed numbers
+    needs: linux
+    if: ${{ !cancelled() }}
+    runs-on: macos-15-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - name: Install Laboratory 1.0
+        run: bash addon/setup_lab.sh "$(python -c 'import sys; print(sys.executable)')" "$HOME/lab10"
+      - name: Run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n e4-jobs -D "$HOME/jobs"
+          python comparison/published/check_published.py "$HOME/lab10/lab" "$HOME/jobs" "$HOME/e4"
+      - name: Pack results
+        if: ${{ always() }}
+        run: tar -czf e4-results.tar.gz -C "$HOME" e4
+      - uses: actions/upload-artifact@v7
+        if: ${{ always() }}
+        with:
+          name: e4-results
+          path: e4-results.tar.gz

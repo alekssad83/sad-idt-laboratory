@@ -1,0 +1,4 @@
+case	url	sha256	x_column	y_column	sign_of_t	unit
+ELEPHANTS	https://raw.githubusercontent.com/cran/Sleuth3/d51acd84e9d592762f3c0bbd1ad1ae4cfcba0613/data/case2201.rda	dafe53cae5207e627838a4f03672bf46ff3495b9a3e30e10eb4a2d8796e335ce	Age	Matings	-1	year
+CRABS	https://raw.githubusercontent.com/cran/glm2/0cf934151b2c680f90dcab40cb5520637bc7e7ac/data/crabs.rda	86fed248a9b50c4c17f7bfbbd5e54c2b1e55b78f0d872b66739c989d0115f35a	Width	Satellites	-1	cm
+HOUSEHOLDS	https://raw.githubusercontent.com/proback/BeyondMLR/b04814b528955b8f19ac8752ae74e9f108761062/data/fHH1.csv	175496a8c8a5ac8a10309ae735e5dd9ec2b2f89caa8cf9b8d31af774af1eb7f5	age	total	1	year

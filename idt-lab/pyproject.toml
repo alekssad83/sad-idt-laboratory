@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "idt-lab"
+version = "0.1.0"
+description = "Internal technical candidate for bounded, local, non-certified Laboratory 1.0 ORDINARY analysis"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["jsonschema>=4,<5"]
+
+[project.scripts]
+lab = "idt_lab.cli:entrypoint"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["hp_v0_4", "input_adapter_v0_4", "zero_chi2_v0_4", "r2_reference_v3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["idt_lab*"]
+
+[tool.setuptools.package-data]
+idt_lab = ["schemas/*.json", "instrument_cards/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

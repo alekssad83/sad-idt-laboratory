@@ -1,0 +1,11 @@
+SAD-IDT Laboratory 1.0.0
+Copyright 2026 Aleksei Sadovnikov
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The license does not grant permission to use the name "SAD-IDT Laboratory"
+except to describe the origin of this work.
+
+Third-party packages are downloaded during installation and are not included
+here. Outage figures in comparison/e3 are facts from public reports listed in
+comparison/DATA_SOURCES.md.
