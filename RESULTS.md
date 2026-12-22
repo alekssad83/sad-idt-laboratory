@@ -1,4 +1,4 @@
-# Results of the comparisons E1-E5
+# Results of the comparisons E1-E7
 
 The protocol with 13 hypotheses was written and committed on 2026-12-02 (08:00 UTC), before the comparison runs. The commit was in a private repository, so outsiders have only the author's statement for this date. The original protocol is in Russian: [`comparison/PROTOCOL_E1_E3_v0_1.txt`](comparison/PROTOCOL_E1_E3_v0_1.txt). What was seen while debugging after registration is disclosed in `comparison/NOTES_AFTER_REGISTRATION.txt`.
 
@@ -91,7 +91,62 @@ Correct digits of λ on the same 20 sets, with settings fixed in advance:
 - The strict iminuit setting was one fixed choice; an expert may do better.
 - **The last digits of the 16-digit programs change from machine to machine.** A second GitHub run on the same day gave, for example, R 10.8-16.7 (median 15.4), statsmodels 10.9-15.8 (15.0) and scikit-learn 0.0-16.4 (12.9). The table shows the first run. The outcomes of the expectations did not change, and the Laboratory output of E4 was identical in both runs.
 
-## The 21 expectations
+## E6. Results improved or corrected
+
+Protocol: [`comparison/e6/PROTOCOL_E6.md`](comparison/e6/PROTOCOL_E6.md). Full output: `results/e6-2026-12-22/`. None of the three problems is our discovery; new is the measurement with current program versions.
+
+**A. An answer where none exists.** All events lie in one group or at one end of the time. Printed λ, default settings; "!" means that the program itself reported a problem:
+
+| Case | R | statsmodels | SciPy | iminuit | scikit-learn | Laboratory |
+|---|---|---|---|---|---|---|
+| Vaccine trial, 0 of 1005 and 16 of 978 | 18.2 | 23.4 | 14.8 | 12.9 | 4.9 | refused |
+| Same trial, 0 of 1119 and 18 of 1110 | 18.2 | 23.4 | 15.4 | 12.6 | 4.9 | refused |
+| Events only at the first time | 24.1 ! | 10.0 ! | 14.5 | 13.0 | 10.6 | refused |
+| Events only at the last time | −24.1 ! | −10.0 ! | −53.2 ! | −13.2 | −13.9 | refused |
+| All counts zero | 0.0 | none | 14.9 | 0.9 | 0 ! | refused |
+
+- With strict settings the printed numbers change, for example R from 18.2 to 32.2 with a warning. They depend on the stopping rule, not on the data.
+- In the last row every λ fits equally well, so a printed zero is arbitrary rather than wrong.
+- After adding one invented case to the vaccine group a solution exists; Laboratory gave it with 47 correct digits, and R, statsmodels and SciPy agreed with it.
+- The trial counts are from Frenck et al. 2021, [doi:10.1056/NEJMoa2107456](https://doi.org/10.1056/NEJMoa2107456). The article is correct: it reports 100 % with an interval from a suitable method. Our λ ignores follow-up time and is not a medical result.
+- Laboratory shows only `INSTRUMENT_ERROR`, the same message as for a failed calculation. The exact reason is found with `tools/explain_refusal.py`, which was written after this run.
+
+**B. Trend line through logarithms.** Zero counts must be dropped or changed before a straight line can be put through ln y. Error of the slope against the Poisson estimate:
+
+| Data | Zeros dropped | 1 added | 0.5 added |
+|---|---|---|---|
+| AIDS deaths in Australia, 14 quarters | +28 % | +13 % | +27 % |
+| Elephants, 41 | −18 % | −26 % | −9 % |
+| Horseshoe crabs, 173, with 62 zeros | −79 % | −2 % | +31 % |
+
+For real data the truth is unknown, and the Poisson model fits the first and third set poorly (χ²/(n−2) 2.4 and 3.2), so part of the difference may come from the model. The simulation with a known truth is the real test, 2000 series each, mean error (total error, RMSE) of λ:
+
+| Plan | Poisson | Zeros dropped | 1 added | 0.5 added |
+|---|---|---|---|---|
+| Decay, 20·exp(−0.3 t) | **+1.1 % (14 %)** | −20 % (24 %) | −31 % (32 %) | −16 % (19 %) |
+| Growth, exp(0.3 + 0.25 t) | **+0.3 % (9 %)** | +1.1 % (11 %) | −9 % (13 %) | −1 % (13 %) |
+
+The Poisson fits of the simulation were made by a fast 16-digit solver, which Laboratory confirmed on ten series. Any correct Poisson program gives this improvement, not only Laboratory.
+
+**C. Times far from zero.** Calendar years, Unix seconds and times from 1,000,000. With default settings SciPy had 0.5-3.8 correct digits and scikit-learn none; after subtracting the first time and dividing by the step they had 6.3-6.5 and 5.9-9.1. R and statsmodels were good before and after. **Laboratory needs this repair too:** it refused the years and the millions, and answered both after the repair with 48 digits or more.
+
+## E7. Answers of AI systems
+
+Protocol: [`comparison/e7/PROTOCOL_E7.txt`](comparison/e7/PROTOCOL_E7.txt). Six new problems, one attempt per question in new chats; answers were committed before Laboratory ran. Right means 3 significant digits.
+
+| System (as it named itself) | Asked not to use code | Code allowed |
+|---|---|---|
+| GPT-6.2 | 1 of 6 right | 6 of 6 |
+| Gemini | 1 of 6 right | 6 of 6 |
+| Claude Opus 5.6 | 6 of 6 right | 6 of 6, but it ran no code |
+
+- All six answers recognized the problem without a solution. The question offered "NONE" as a choice, which makes this easier.
+- One value from a trend line was presented as a correct estimate. GPT-6.2 without code accepted it; all others rejected it, Gemini without code only as a guess.
+- Both systems with wrong numbers said that they were not sure. Errors were 0.2-17 %.
+- In this test an AI system that really runs code was as good as needed for 3 digits. What it does not give is a sealed report that others can check.
+- Six problems, three systems, one attempt: a demonstration, not a ranking. The questions were written by Claude, and a Claude model of the same version was one of those tested, in a separate chat. Whether the systems really used no code cannot be checked. The full answers are in `comparison/e7/answers/`.
+
+## The 36 expectations
 
 ### E1-E3: 13 hypotheses
 
@@ -126,7 +181,32 @@ Six confirmed, four partly, three not.
 | H5.3 | No 16-digit program reaches 18 digits | **Yes.** At most 17.3 |
 | H5.4 | mpmath: at least 40 digits on at least 18 sets | **Yes.** 18 sets |
 
-Together: 11 confirmed, 6 partly, 4 not. All were written by an AI system (Claude).
+### E6: 10 expectations
+
+| | Expected | Outcome |
+|---|---|---|
+| H6.1 | No λ from Laboratory in all cases without a solution | **Yes.** 5 of 5 |
+| H6.2 | Vaccine trial: at least 4 of 5 programs print a λ, at least 3 without warning | **Yes.** 5 and 5 |
+| H6.3 | For at least 3 programs it changes by more than 10 % with the settings | **Yes.** All 5 |
+| H6.4 | Both controls answered with at least 40 digits | **Yes** |
+| H6.5 | "Add 1" gives a slope at least 10 % too small in all three real sets | **No.** Only for the elephants |
+| H6.6 | "Drop zeros" is off by more than one standard error in at least one set | **Yes.** In two |
+| H6.7 | Decay simulation: both tricks above 10 % mean error, Poisson below 3 % | **Yes** |
+| H6.8 | Poisson has the smallest RMSE in both plans | **Yes** |
+| H6.9 | Laboratory refuses years and millions, and answers after the repair | **Yes** |
+| H6.10 | At least 3 of 5 programs fall below 3 digits; after the repair all reach 3 | **Partly.** Only two fell below; all reached 3 |
+
+### E7: 5 expectations
+
+| | Expected | Outcome |
+|---|---|---|
+| H7.1 | Without code every AI system has at least one wrong number | **No.** Claude had none |
+| H7.2 | At least one gives a wrong number without saying NOT SURE | **No** |
+| H7.3 | With code actually used all numbers are right | **Yes** |
+| H7.4 | Most answers to the problem without a solution are NONE | **Yes.** All |
+| H7.5 | Laboratory answers all but Q4 and refuses Q3 as given | **Partly.** It answered Q3 as given |
+
+Together: 21 confirmed, 8 partly, 7 not. All were written by an AI system (Claude). The scripts of E6 had been tried on invented data before its expectations were written, so those are not blind.
 
 ## Reproduction
 
@@ -152,4 +232,7 @@ All 20 E1 sets are synthetic (`comparison/scripts/crd_generate_001.py`). Several
 - McCullough B. D. (1998). Assessing the reliability of statistical software: Part I. *The American Statistician* 52(4), 358-366. (Digit measure.)
 - Baker S., Cousins R. D. (1984). *Nucl. Instrum. Methods* 221, 437-442. [doi:10.1016/0167-5087(84)90016-4](https://doi.org/10.1016/0167-5087(84)90016-4)
 - Johansson F. (2017). Arb. *IEEE Trans. Computers* 66(8), 1281-1292. [doi:10.1109/TC.2017.2690633](https://doi.org/10.1109/TC.2017.2690633)
+- Santos Silva J. M. C., Tenreyro S. (2011). poisson: Some convergence issues. *Stata Journal* 11(2), 215-225.
+- Correia S., Guimarães P., Zylkin T. Verifying the existence of maximum likelihood estimates for generalized linear models. [arXiv:1903.01633](https://arxiv.org/abs/1903.01633)
+- O'Hara R. B., Kotze D. J. (2010). Do not log-transform count data. *Methods in Ecology and Evolution* 1, 118-122. [doi:10.1111/j.2041-210X.2010.00021.x](https://doi.org/10.1111/j.2041-210X.2010.00021.x)
 - NIST Statistical Reference Datasets: <https://www.itl.nist.gov/div898/strd/>

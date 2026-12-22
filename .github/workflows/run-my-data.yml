@@ -33,6 +33,7 @@ jobs:
           TABLE: ${{ inputs.table }}
           UNIT: ${{ inputs.unit }}
         run: |
+          set -o pipefail
           mkdir "$HOME/out"
           python tools/csv_to_job.py "$TABLE" "$HOME/out/job.json" --unit "$UNIT"
           CODE=0
@@ -42,10 +43,10 @@ jobs:
             "$HOME/lab10/lab" verify "$HOME/out/report"
             python tools/show_result.py "$HOME/out/report" | tee "$HOME/out/summary.txt"
           else
-            echo "No report was created. Reason given by the program:"
-            cat "$HOME/out/refusal.json"
+            echo "No report was created."
+            # Exit 0 when the reason is that no solution exists, otherwise 1.
+            python tools/explain_refusal.py "$HOME/out/refusal.json" | tee "$HOME/out/summary.txt"
           fi
-          test "$CODE" -ne 2
       - name: Pack results
         if: ${{ always() }}
         run: tar -czf my-result.tar.gz -C "$HOME" out

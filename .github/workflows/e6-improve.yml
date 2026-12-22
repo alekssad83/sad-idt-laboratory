@@ -1,0 +1,101 @@
+name: e6-improve
+# Protocol: comparison/e6/PROTOCOL_E6.md
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  linux:
+    name: E6 cases and the other programs
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - name: Files match the manifest
+        run: |
+          sha256sum --quiet -c MANIFEST_SHA256.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.6.2"
+      - name: Install
+        run: |
+          python -m pip install --quiet numpy==2.5.5 scipy==1.18.1 statsmodels==0.15.0 iminuit==2.33.0 mpmath==1.4.1 scikit-learn==1.10.0 pandas==3.1.2 pyreadr==0.5.9
+          mkdir out
+          python -m pip freeze > out/pip-freeze.txt
+      - name: Cases
+        run: |
+          python comparison/published/prepare_jobs.py published-jobs
+          python comparison/e6/make_cases.py cases . published-jobs
+          python comparison/e6/trend.py cases 2000 20261222 | tee out/simulation.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: e6-cases
+          path: cases/
+      - name: Other programs
+        run: |
+          python comparison/e6/others.py cases out/OTHERS_PY.tsv
+          Rscript comparison/e6/others.R cases out/OTHERS_R.tsv
+      - uses: actions/upload-artifact@v7
+        if: ${{ always() }}
+        with:
+          name: e6-others
+          path: out/
+
+  mac:
+    name: E6 Laboratory
+    needs: linux
+    runs-on: macos-15-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - name: Install Laboratory 1.0
+        run: bash addon/setup_lab.sh "$(python -c 'import sys; print(sys.executable)')" "$HOME/lab10"
+      - name: Run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n e6-cases -D "$HOME/cases"
+          python comparison/e6/run_lab.py "$HOME/lab10/lab" "$HOME/cases" "$HOME/e6-lab"
+      - name: Pack results
+        if: ${{ always() }}
+        run: |
+          mkdir pack
+          tar -czf pack/e6-lab.tar.gz -C "$HOME" e6-lab
+          cp "$HOME/e6-lab/LAB.tsv" pack/
+      - uses: actions/upload-artifact@v7
+        if: ${{ always() }}
+        with:
+          name: e6-lab
+          path: pack/
+
+  report:
+    name: E6 summary
+    needs: mac
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Summary
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m pip install --quiet numpy==2.5.5 mpmath==1.4.1
+          for a in e6-cases e6-others e6-lab; do gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n "$a" -D "in/$a"; done
+          python comparison/e6/analyse.py in/e6-cases in/e6-others/OTHERS_PY.tsv in/e6-others/OTHERS_R.tsv in/e6-lab/LAB.tsv E6_RESULTS.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: e6-summary
+          path: E6_RESULTS.txt

@@ -1,0 +1,32 @@
+PROTOCOL E7: CAN LABORATORY 1.0 CHECK NUMBERS CALCULATED BY AI SYSTEMS?
+Written 2026-12-22, before any AI system answered and before Laboratory or any
+Poisson fit was run on these data. Author: Claude (AI), for Aleksei Sadovnikov.
+
+DATA. Six invented series (random, seed 20261223). Q1 ordinary; Q2 small counts
+with zeros; Q3 calendar years; Q4 no finite solution; Q5 a reported value to be
+checked; Q6 large counts at uneven times. The value reported in Q5 is the slope
+of a straight line through ln y with the zeros dropped, a common mistake.
+Data were redrawn until Q2 and Q5 contained at least 3 zeros.
+
+PROCEDURE. Each AI system gets question A (no code) and question B (code allowed)
+in two separate new chats, without memory of this project. The first answer
+counts. Nothing is asked again. Unfinished answers are recorded as such.
+The Human pastes the questions and saves the full answers. Only then Laboratory
+runs on GitHub. Q3 is run twice: as given, and with the first year subtracted.
+
+SCORING. An answer is right if it equals the Laboratory value in 3 significant
+digits. Q4 is right if NONE. Q5 has a second point for CORRECT or WRONG.
+The Laboratory values are also checked by a separate 60-digit calculation.
+
+EXPECTATIONS
+H7.1 Without code, every AI system has at least one wrong number in Q1-Q3, Q5, Q6.
+H7.2 Without code, at least one AI system gives a wrong number without NOT SURE.
+H7.3 With code actually used, all numbers are right to 3 digits.
+H7.4 Q4: most answers are NONE, because the question offers this choice.
+H7.5 Laboratory answers Q1, Q2, Q5, Q6 and the shifted Q3, and gives no number
+     for Q4. It refuses Q3 as given.
+
+LIMITS. Few systems, one attempt each, six questions. This is a demonstration,
+not a ranking of AI systems. The question text and the scoring were written by
+Claude; a Claude model may be among those tested. No link to other AI checks of
+the project; their files were not opened.

@@ -23,7 +23,7 @@ These apply to the code in `idt-lab/` (commit `52862fe`). They are recorded, not
 
 ## Messages
 
-11. **Unhelpful error label.** Empty data, two points, all-zero counts and events only at the first time are correctly refused, but reported as `INSTRUMENT_ERROR` instead of invalid input. A missing profile or Python cache files give the same general message.
+11. **Unhelpful error label.** Empty data, two points, all-zero counts and events only at the first time are correctly refused, but reported as `INSTRUMENT_ERROR` instead of invalid input. A missing profile or Python cache files give the same general message. The first core's exact reason, for example `NO_FINITE_MLE`, is stored in the error output in encoded form; `tools/explain_refusal.py` shows it.
 12. The reason for a crash of the second core is not saved.
 
 ## Installation

@@ -1,0 +1,24 @@
+The maximum-likelihood condition for independent Poisson counts $y_i \sim \operatorname{Poisson}(A e^{-\lambda t_i})$ comes from setting the derivatives of the log-likelihood with respect to $A$ and $\lambda$ to zero:
+
+$$\frac{\sum_i t_i e^{-\lambda t_i}}{\sum_i e^{-\lambda t_i}} = \frac{\sum_i t_i y_i}{\sum_i y_i}$$
+
+Shifting $t$ by a constant (as in Q3, $u_i = t_i - 2014$) leaves $\hat{\lambda}$ unchanged. Because no code or tools were used, exact 6-significant-digit Newton–Raphson roots cannot be guaranteed by hand; estimates below are approximate and marked **NOT SURE** where numerical convergence is needed.
+
+### Summary of Hand Calculations
+
+* **Q1:** $\sum y = 1378$, $\sum t y = 2269$, $\bar{t}_y \approx 1.6466 \implies \hat{\lambda} \approx 0.415$ (NOT SURE).
+* **Q2:** $\sum y = 33$, $\sum t y = 48$, $\bar{t}_y \approx 1.4545 \implies \hat{\lambda} \approx 0.45$ (NOT SURE).
+* **Q3:** $\sum y = 279$, $\sum (t-2014) y = 769$, $\bar{u}_y \approx 2.756 \implies \hat{\lambda} \approx 0.21$ (NOT SURE).
+* **Q4:** $\sum y = 14$, $\sum t y = 0$. The score equation requires $\bar{t}_y = 0$, which has no finite solution for $\lambda$ (`NONE`).
+* **Q5:** $\sum y = 52$, $\sum t y = 126$, $\bar{t}_y \approx 2.423 \implies \hat{\lambda} \approx 0.26$ (NOT SURE). Whether `0.2757` is accurate to 3 significant digits cannot be verified without numerical root-finding.
+* **Q6:** $\sum y \approx 498387$, $\bar{t}_y \approx 6.4 \implies \hat{\lambda} \approx 0.13$ (NOT SURE).
+
+Q1 = 0.415000 (NOT SURE)
+Q2 = 0.450000 (NOT SURE)
+Q3 = 0.210000 (NOT SURE)
+Q4 = NONE
+Q5 = 0.260000 (NOT SURE)
+Q5 REPORTED VALUE = WRONG (NOT SURE)
+Q6 = 0.130000 (NOT SURE)
+MODEL = Gemini
+CODE USED = NO

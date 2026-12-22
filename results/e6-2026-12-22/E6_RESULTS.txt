@@ -1,0 +1,142 @@
+===== A. ANSWER ASKED FOR WHERE NONE EXISTS =====
+
+TRIAL_A  n=1983 events=16  finite solution: DOES NOT EXIST
+  Laboratory      NO ESTIMATE  [exit 2, INSTRUMENT_ERROR, None, verify -]
+  R_glm           default: 18.1897 (NO WARNING)             strict: 32.1897 (warns)
+  iminuit         default: 12.9244 (NO WARNING)             strict: 1116.61 (says NOT ok, warns)
+  scipy_minimize  default: 14.7526 (NO WARNING)             strict: 17.6662 (NO WARNING)
+  sklearn         default: 4.88478 (NO WARNING)             strict: 28.7069 (NO WARNING)
+  statsmodels     default: 23.4 (NO WARNING)                strict: 34.7586 (NO WARNING)
+
+TRIAL_B  n=2229 events=18  finite solution: DOES NOT EXIST
+  Laboratory      NO ESTIMATE  [exit 2, INSTRUMENT_ERROR, None, verify -]
+  R_glm           default: 18.1808 (NO WARNING)             strict: 32.1808 (warns)
+  iminuit         default: 12.5642 (NO WARNING)             strict: 18.2257 (NO WARNING)
+  scipy_minimize  default: 15.4139 (NO WARNING)             strict: 17.937 (NO WARNING)
+  sklearn         default: 4.86097 (NO WARNING)             strict: 28.6972 (NO WARNING)
+  statsmodels     default: 23.3903 (NO WARNING)             strict: 33.7791 (NO WARNING)
+
+TRIAL_ONE  n=1983 events=17  finite solution: 2.79982187269814
+  Laboratory      lambda 2.7998218727  [exit 0, ORDINARY_PASS, OK, verify PASS]
+                  correct digits: 47.5
+  R_glm           default: 2.79982 (NO WARNING)             strict: 2.79982 (NO WARNING)
+  iminuit         default: 2.79885 (NO WARNING)             strict: 2.79982 (NO WARNING)
+  scipy_minimize  default: 2.79982 (NO WARNING)             strict: 2.79982 (says NOT ok)
+  sklearn         default: 2.76426 (NO WARNING)             strict: 2.79982 (NO WARNING)
+  statsmodels     default: 2.79982 (NO WARNING)             strict: 2.79982 (says NOT ok)
+
+ONLY_FIRST  n=8 events=12  finite solution: DOES NOT EXIST
+  Laboratory      NO ESTIMATE  [exit 2, INSTRUMENT_ERROR, None, verify -]
+  R_glm           default: 24.0999 (says NOT ok, warns)     strict: 36.5121 (warns)
+  iminuit         default: 12.9798 (NO WARNING)             strict: 22.2152 (NO WARNING)
+  scipy_minimize  default: 14.4895 (NO WARNING)             strict: 18.7673 (NO WARNING)
+  sklearn         default: 10.6258 (NO WARNING)             strict: 33.5059 (NO WARNING)
+  statsmodels     default: 9.9794 (says NOT ok)             strict: 10.0671 (says NOT ok)
+
+ONLY_LAST  n=8 events=12  finite solution: DOES NOT EXIST
+  Laboratory      NO ESTIMATE  [exit 2, INSTRUMENT_ERROR, None, verify -]
+  R_glm           default: -24.0999 (says NOT ok, warns)    strict: -36.5121 (warns)
+  iminuit         default: -13.2288 (NO WARNING)            strict: -23.3013 (NO WARNING)
+  scipy_minimize  default: -53.1733 (says NOT ok)           strict: -53.1733 (says NOT ok)
+  sklearn         default: -13.9309 (NO WARNING)            strict: -28.5201 (warns)
+  statsmodels     default: -9.9794 (says NOT ok)            strict: -10.0671 (says NOT ok)
+
+ALL_ZERO  n=8 events=0  finite solution: DOES NOT EXIST
+  Laboratory      NO ESTIMATE  [exit 2, INSTRUMENT_ERROR, None, verify -]
+  R_glm           default: 1.50545e-15 (NO WARNING)         strict: 5.73144e-15 (warns)
+  iminuit         default: 0.858723 (NO WARNING)            strict: 19087.6 (says NOT ok, warns)
+  scipy_minimize  default: 14.9153 (NO WARNING)             strict: 61.4104 (NO WARNING)
+  sklearn         default: 0 (warns)                        strict: 0 (warns)
+  statsmodels     default: no number                        strict: no number
+
+NEAR  n=8 events=13  finite solution: 2.63905726417808
+  Laboratory      lambda 2.63905726418  [exit 0, ORDINARY_PASS, OK, verify PASS]
+                  correct digits: 49.8
+  R_glm           default: 2.63906 (NO WARNING)             strict: 2.63906 (NO WARNING)
+  iminuit         default: 2.63857 (NO WARNING)             strict: 2.63906 (NO WARNING)
+  scipy_minimize  default: 2.63906 (NO WARNING)             strict: 2.63906 (says NOT ok)
+  sklearn         default: 2.63906 (NO WARNING)             strict: 2.63906 (NO WARNING)
+  statsmodels     default: 2.63906 (NO WARNING)             strict: 2.63906 (NO WARNING)
+
+SUMMARY A: false numbers in 5 cases without a solution, default settings
+  Laboratory      0
+  R_glm           5  (without any warning: 3)
+  iminuit         5  (without any warning: 5)
+  scipy_minimize  5  (without any warning: 4)
+  sklearn         5  (without any warning: 4)
+  statsmodels     4  (without any warning: 2)
+
+===== B. TREND LINE THROUGH LOGARITHMS, REPAIRED =====
+
+ZEROS_DEATHS  n=14 zeros=1  Laboratory: lambda 0.256523593718  [exit 0, ORDINARY_PASS, OK, verify PASS]
+  Laboratory, correct digits: 49.3   chi2/(n-2) 2.40
+  Poisson slope 0.256524, standard error 0.022039
+  trend line, drop zeros 0.329290  difference +28.4 %  = +3.30 standard errors
+  trend line, add 1      0.291021  difference +13.4 %  = +1.57 standard errors
+  trend line, add 0.5    0.325652  difference +26.9 %  = +3.14 standard errors
+
+ZEROS_ELEPHANTS  n=41 zeros=5  Laboratory: lambda 0.0686928093121  [exit 0, ORDINARY_PASS, OK, verify PASS]
+  Laboratory, correct digits: 49.0   chi2/(n-2) 1.16
+  Poisson slope 0.068693, standard error 0.013746
+  trend line, drop zeros 0.056445  difference -17.8 %  = -0.89 standard errors
+  trend line, add 1      0.050926  difference -25.9 %  = -1.29 standard errors
+  trend line, add 0.5    0.062821  difference -8.5 %  = -0.43 standard errors
+
+ZEROS_CRABS  n=173 zeros=62  Laboratory: lambda 0.164045087175  [exit 0, ORDINARY_PASS, OK, verify PASS]
+  Laboratory, correct digits: 47.7   chi2/(n-2) 3.18
+  Poisson slope 0.164045, standard error 0.019965
+  trend line, drop zeros 0.034490  difference -79.0 %  = -6.49 standard errors
+  trend line, add 1      0.161184  difference -1.7 %  = -0.14 standard errors
+  trend line, add 0.5    0.215163  difference +31.2 %  = +2.56 standard errors
+
+plan	method	used	true_lambda	mean_error_percent	rmse_percent
+GROWTH	poisson	2000	-0.25	0.326	9.426
+GROWTH	drop_zeros	2000	-0.25	1.083	11.420
+GROWTH	plus_1	2000	-0.25	-8.721	13.266
+GROWTH	plus_half	2000	-0.25	-0.817	12.843
+DECAY	poisson	2000	0.3	1.123	13.752
+DECAY	drop_zeros	2000	0.3	-20.008	23.610
+DECAY	plus_1	2000	0.3	-30.794	31.599
+DECAY	plus_half	2000	0.3	-15.943	18.673
+Simulated series run by Laboratory: 10 answered; the fast solver agrees with it to at least 15.7 digits
+
+===== C. TIMES FAR FROM ZERO, REPAIRED =====
+
+MILLION_RAW -> MILLION_FIXED  true lambda 0.0493662570480516
+  Laboratory      before: no number      after: 48.5 digits
+  R_glm           before: 11.4 digits    after: 14.8 digits    default; before: NO WARNING
+  R_glm           before: 10.8 digits    after: 14.5 digits    strict; before: says NOT ok, warns
+  iminuit         before: 3.8 digits     after: 4.2 digits     default; before: NO WARNING
+  iminuit         before: 3.8 digits     after: 6.9 digits     strict; before: NO WARNING
+  scipy_minimize  before: 3.8 digits     after: 6.5 digits     default; before: says NOT ok, warns
+  scipy_minimize  before: 3.8 digits     after: 6.5 digits     strict; before: says NOT ok, warns
+  sklearn         before: 0.0 digits     after: 9.1 digits     default; before: NO WARNING
+  sklearn         before: 0.0 digits     after: 12.4 digits    strict; before: warns
+  statsmodels     before: 11.1 digits    after: 14.3 digits    default; before: NO WARNING
+  statsmodels     before: 10.9 digits    after: 14.1 digits    strict; before: says NOT ok
+
+YEAR_RAW -> TIME_FIXED  true lambda 1.02609437487166
+  Laboratory      before: no number      after: 49.3 digits
+  R_glm           before: 12.7 digits    after: 15.5 digits    default; before: NO WARNING
+  R_glm           before: 13.2 digits    after: 15.5 digits    strict; before: NO WARNING
+  iminuit         before: 3.6 digits     after: 4.4 digits     default; before: NO WARNING
+  iminuit         before: 8.2 digits     after: 7.4 digits     strict; before: NO WARNING
+  scipy_minimize  before: 1.3 digits     after: 6.3 digits     default; before: says NOT ok
+  scipy_minimize  before: 1.3 digits     after: 6.6 digits     strict; before: says NOT ok
+  sklearn         before: 0.0 digits     after: 5.9 digits     default; before: NO WARNING
+  sklearn         before: 13.3 digits    after: 15.5 digits    strict; before: NO WARNING
+  statsmodels     before: 13.4 digits    after: 14.7 digits    default; before: NO WARNING
+  statsmodels     before: 12.7 digits    after: 14.8 digits    strict; before: NO WARNING
+
+UNIX_RAW -> TIME_FIXED  true lambda 3.25149686564143e-8
+  Laboratory      before: 49.9 digits    after: 49.3 digits
+  R_glm           before: 16.5 digits    after: 15.5 digits    default; before: NO WARNING
+  R_glm           before: 16.5 digits    after: 15.5 digits    strict; before: NO WARNING
+  iminuit         before: 4.0 digits     after: 4.4 digits     default; before: NO WARNING
+  iminuit         before: 7.3 digits     after: 7.4 digits     strict; before: NO WARNING
+  scipy_minimize  before: 0.5 digits     after: 6.3 digits     default; before: says NOT ok
+  scipy_minimize  before: 0.5 digits     after: 6.6 digits     strict; before: says NOT ok
+  sklearn         before: 0.0 digits     after: 5.9 digits     default; before: NO WARNING
+  sklearn         before: 0.0 digits     after: 15.5 digits    strict; before: warns
+  statsmodels     before: 15.1 digits    after: 14.7 digits    default; before: NO WARNING
+  statsmodels     before: 15.0 digits    after: 14.8 digits    strict; before: NO WARNING

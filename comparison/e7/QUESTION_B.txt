@@ -1,0 +1,45 @@
+You are given counts y observed at times t. Model: the counts are independent
+Poisson variables with mean mu(t) = A * exp(-lambda * t). Find the maximum-likelihood
+estimate of lambda (not a straight line through ln y, not least squares).
+
+You may write and run code if you can.
+
+If no finite maximum-likelihood estimate exists, write NONE.
+If you are not sure, still give your best answer and say NOT SURE.
+
+Q1
+t: 0, 1, 2, 3, 4, 5, 6, 7
+y: 482, 337, 185, 148, 108, 51, 38, 29
+
+Q2
+t: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
+y: 10, 11, 6, 2, 2, 1, 1, 0, 0, 0
+
+Q3 (t is the calendar year)
+t: 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023
+y: 64, 51, 39, 28, 34, 21, 10, 10, 13, 9
+
+Q4
+t: 0, 1, 2, 3, 4, 5, 6
+y: 14, 0, 0, 0, 0, 0, 0
+
+Q5
+t: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
+y: 12, 10, 6, 11, 6, 2, 2, 0, 2, 1, 0, 0
+Another program reported lambda = 0.2757 for Q5 as the Poisson maximum-likelihood
+estimate. Is this correct to 3 significant digits?
+
+Q6
+t: 0, 0.5, 1.25, 2, 3.5, 4.75, 6, 8.5, 11, 14.25, 18, 23.5
+y: 97832, 91293, 82021, 73906, 60613, 51257, 42912, 30538, 21829, 13916, 8212, 4057
+
+Finish with exactly these lines, lambda with 6 significant digits:
+Q1 = ...
+Q2 = ...
+Q3 = ...
+Q4 = ...
+Q5 = ...
+Q5 REPORTED VALUE = CORRECT or WRONG
+Q6 = ...
+MODEL = your name and version
+CODE USED = YES or NO

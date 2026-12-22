@@ -1,0 +1,31 @@
+case	tool	setting	lambda	says_ok	warnings	error
+ALL_ZERO	R_glm	default	1.5054460927009615e-15	True		
+ALL_ZERO	R_glm	strict	5.7314425058132685e-15	True	glm.fit: fitted rates numerically 0 occurred	
+MILLION_FIXED	R_glm	default	0.049366257048051532	True		
+MILLION_FIXED	R_glm	strict	0.049366257048051754	True		
+MILLION_RAW	R_glm	default	0.049366257048230056	True		
+MILLION_RAW	R_glm	strict	0.049366257047329144	False	glm.fit: algorithm did not converge	
+NEAR	R_glm	default	2.6390572630124218	True		
+NEAR	R_glm	strict	2.639057264178077	True		
+ONLY_FIRST	R_glm	default	24.099892543178552	False	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	
+ONLY_FIRST	R_glm	strict	36.51214140223793	True	glm.fit: fitted rates numerically 0 occurred	
+ONLY_LAST	R_glm	default	-24.099892543195082	False	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	
+ONLY_LAST	R_glm	strict	-36.512143146325158	True	glm.fit: fitted rates numerically 0 occurred	
+TIME_FIXED	R_glm	default	0.25652359371791483	True		
+TIME_FIXED	R_glm	strict	0.25652359371791483	True		
+TRIAL_A	R_glm	default	18.189664145202286	True		
+TRIAL_A	R_glm	strict	32.189664158785241	True	glm.fit: fitted rates numerically 0 occurred	
+TRIAL_B	R_glm	default	18.180841556542706	True		
+TRIAL_B	R_glm	strict	32.18084152001984	True	glm.fit: fitted rates numerically 0 occurred	
+TRIAL_ONE	R_glm	default	2.7998213677059276	True		
+TRIAL_ONE	R_glm	strict	2.7998218726980251	True		
+UNIX_RAW	R_glm	default	3.251496865641429e-08	True		
+UNIX_RAW	R_glm	strict	3.251496865641429e-08	True		
+YEAR_RAW	R_glm	default	1.026094374871432	True		
+YEAR_RAW	R_glm	strict	1.0260943748717268	True		
+ZEROS_CRABS	R_glm	default	0.16404508717492303	True		
+ZEROS_CRABS	R_glm	strict	0.16404508717492303	True		
+ZEROS_DEATHS	R_glm	default	0.25652359371791461	True		
+ZEROS_DEATHS	R_glm	strict	0.25652359371791461	True		
+ZEROS_ELEPHANTS	R_glm	default	0.068692809312093067	True		
+ZEROS_ELEPHANTS	R_glm	strict	0.068692809312093497	True		

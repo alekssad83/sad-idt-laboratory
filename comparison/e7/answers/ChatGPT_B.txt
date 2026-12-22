@@ -1,0 +1,25 @@
+I used the exact Poisson log-likelihood, profiling out the unknown amplitude \\(A\\):
+
+\\[ \hat A(\lambda)=\frac{\sum_i y_i}{\sum_i e^{-\lambda t_i}} \\]
+
+The maximum-likelihood estimate of \\(\lambda\\) satisfies
+
+\\[ \frac{\sum_i t_i y_i}{\sum_i y_i} = \frac{\sum_i t_i e^{-\lambda t_i}} {\sum_i e^{-\lambda t_i}}. \\]
+
+I solved this equation numerically using Python's Brent root-finding algorithm.
+
+For Q3, I subtracted 2014 from each calendar year for numerical stability. This changes the amplitude but does not change the estimated decay rate.
+
+For Q4, the likelihood approaches its supremum as \\(\lambda\to+\infty\\). Therefore, no finite MLE exists.
+
+For Q5, the reported value of 0.2757 is incorrect. The correct MLE to three significant digits is 0.315.
+
+Q1 = 0.414216\
+Q2 = 0.505958\
+Q3 = 0.229440\
+Q4 = NONE\
+Q5 = 0.314613\
+Q5 REPORTED VALUE = WRONG\
+Q6 = 0.136511\
+MODEL = GPT-6.2\
+CODE USED = YES

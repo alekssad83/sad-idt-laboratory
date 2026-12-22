@@ -4,7 +4,7 @@
 
 - Program code: 51 files of internal commit `52862fef09752eb27da30555e3e1dcb7f89a8fae` (2026-11-27), unchanged. Package inside: `idt-lab` 0.1.0.
 - Left out: two internal acceptance records (`evidence/`), which contain private folder paths and are not used by the code.
-- Added: installer and profile helper, tools, comparisons E1-E5, results, documentation, license text.
+- Added: installer and profile helper, tools, comparisons E1-E7, results, documentation, license text.
 - Corrected before release: reference table with 60 digits (`REFERENCE_V2.tsv`) in place of a column that held only 28.
 - Known limitations are listed, not fixed.
 

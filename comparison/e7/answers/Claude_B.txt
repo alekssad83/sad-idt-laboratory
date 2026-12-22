@@ -1,0 +1,30 @@
+I had no way to run code here, so I solved these by hand with Newton's method, carrying about 9–10 digits.
+
+**Method.** Setting both derivatives of the Poisson log-likelihood to zero and eliminating A leaves one equation for λ:
+
+Σ t·y / Σ y = Σ t·e^(−λt) / Σ e^(−λt)
+
+The right side strictly decreases in λ, so any finite solution is unique. For n equally spaced times 0, 1, …, n−1, the right side is 1/(e^λ − 1) − n/(e^(nλ) − 1).
+
+| | Σy | Σt·y | Mean of t | λ |
+|---|---|---|---|---|
+| Q1 | 1378 | 2269 | 1.6465893 | 0.414216 |
+| Q2 | 33 | 48 | 1.4545455 | 0.505958 |
+| Q3 (t − 2014) | 279 | 769 | 2.7562724 | 0.229440 |
+| Q4 | 14 | 0 | 0 | none |
+| Q5 | 52 | 126 | 2.4230769 | 0.314613 |
+| Q6 | 578386 | 1950223.5 | 3.3718373 | 0.136511 |
+
+- **Q3:** Shifting the time origin to 2014 only rescales A, so λ is unchanged.
+- **Q4:** All counts are at t = 0. The likelihood keeps increasing as λ → ∞, so no finite maximum exists.
+- **Q5:** The reported 0.2757 is wrong. To 3 significant digits the estimate is 0.315. At λ = 0.29 the model mean of t is already 2.591, above the observed 2.423, so λ must be larger than 0.29.
+
+Q1 = 0.414216
+Q2 = 0.505958
+Q3 = 0.229440
+Q4 = NONE
+Q5 = 0.314613
+Q5 REPORTED VALUE = WRONG
+Q6 = 0.136511
+MODEL = Claude Opus 5.6
+CODE USED = NO

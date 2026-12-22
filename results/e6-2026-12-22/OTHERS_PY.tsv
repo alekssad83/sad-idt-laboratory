@@ -1,0 +1,121 @@
+case	tool	setting	lambda	says_ok	warnings	error
+ALL_ZERO	statsmodels	default		False	RuntimeWarning: invalid value encountered in divide	ValueError: The first guess on the deviance function returned a nan. This could be a boundary problem and should be reported.
+ALL_ZERO	statsmodels	strict		False	RuntimeWarning: invalid value encountered in divide	ValueError: The first guess on the deviance function returned a nan. This could be a boundary problem and should be reported.
+ALL_ZERO	scipy_minimize	default	14.915300424826928	True		
+ALL_ZERO	scipy_minimize	strict	61.410422371544264	True		
+ALL_ZERO	iminuit	default	0.8587229939679217	True		
+ALL_ZERO	iminuit	strict	19087.609200644463	False	RuntimeWarning: overflow encountered in exp	
+ALL_ZERO	sklearn	default	0.0	True	RuntimeWarning: divide by zero encountered in log	
+ALL_ZERO	sklearn	strict	0.0	True	ConvergenceWarning: The inner solver of NewtonCholeskySolver detected a pointwise hessian with many negative v | RuntimeWarning: divide by zero encountered in log	
+MILLION_FIXED	statsmodels	default	0.04936625704805134	True		
+MILLION_FIXED	statsmodels	strict	0.04936625704805203	False		
+MILLION_FIXED	scipy_minimize	default	0.049366240289885205	False		
+MILLION_FIXED	scipy_minimize	strict	0.049366240289885205	False		
+MILLION_FIXED	iminuit	default	0.04936950618910155	True		
+MILLION_FIXED	iminuit	strict	0.04936626401375949	True		
+MILLION_FIXED	sklearn	default	0.049366257085789754	True		
+MILLION_FIXED	sklearn	strict	0.049366257048030944	True	ConvergenceWarning: Newton solver did not converge after 1000 iterations.	
+MILLION_RAW	statsmodels	default	0.04936625704840357	True		
+MILLION_RAW	statsmodels	strict	0.0493662570486573	False		
+MILLION_RAW	scipy_minimize	default	0.04937484519327395	False	RuntimeWarning: invalid value encountered in subtract | RuntimeWarning: overflow encountered in exp	
+MILLION_RAW	scipy_minimize	strict	0.04937484519327395	False	RuntimeWarning: invalid value encountered in subtract | RuntimeWarning: overflow encountered in exp	
+MILLION_RAW	iminuit	default	0.04937484519327395	True		
+MILLION_RAW	iminuit	strict	0.04937484515139464	True		
+MILLION_RAW	sklearn	default	1.6152697243070673e-12	True		
+MILLION_RAW	sklearn	strict	1.6152697243070673e-12	True	LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned 	
+NEAR	statsmodels	default	2.639057264178077	True		
+NEAR	statsmodels	strict	2.639057264178077	True		
+NEAR	scipy_minimize	default	2.6390573711050163	True		
+NEAR	scipy_minimize	strict	2.639057351165699	False		
+NEAR	iminuit	default	2.638565846281497	True		
+NEAR	iminuit	strict	2.6390587497812033	True		
+NEAR	sklearn	default	2.6390557499508756	True		
+NEAR	sklearn	strict	2.639057264178078	True		
+ONLY_FIRST	statsmodels	default	9.97940426931186	False		
+ONLY_FIRST	statsmodels	strict	10.067133381527613	False		
+ONLY_FIRST	scipy_minimize	default	14.489530654250528	True		
+ONLY_FIRST	scipy_minimize	strict	18.767349109808244	True		
+ONLY_FIRST	iminuit	default	12.979791154083882	True		
+ONLY_FIRST	iminuit	strict	22.215164089559188	True		
+ONLY_FIRST	sklearn	default	10.625791394679823	True		
+ONLY_FIRST	sklearn	strict	33.50585529316418	True		
+ONLY_LAST	statsmodels	default	-9.979404269312154	False		
+ONLY_LAST	statsmodels	strict	-10.067133381528182	False		
+ONLY_LAST	scipy_minimize	default	-53.17327984040175	False		
+ONLY_LAST	scipy_minimize	strict	-53.17327984040175	False		
+ONLY_LAST	iminuit	default	-13.228842050203024	True		
+ONLY_LAST	iminuit	strict	-23.301341141565647	True		
+ONLY_LAST	sklearn	default	-13.93089927402089	True		
+ONLY_LAST	sklearn	strict	-28.520090473849624	True	LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned 	
+TIME_FIXED	statsmodels	default	0.25652359371791444	True		
+TIME_FIXED	statsmodels	strict	0.2565235937179153	True		
+TIME_FIXED	scipy_minimize	default	0.2565234613663858	True		
+TIME_FIXED	scipy_minimize	strict	0.2565235330273254	False		
+TIME_FIXED	iminuit	default	0.2565126275180317	True		
+TIME_FIXED	iminuit	strict	0.2565235834964335	True		
+TIME_FIXED	sklearn	default	0.25652329004521046	True		
+TIME_FIXED	sklearn	strict	0.25652359371791483	True	ConvergenceWarning: Newton solver did not converge after 1000 iterations.	
+TRIAL_A	statsmodels	default	23.40000363903895	True		
+TRIAL_A	statsmodels	strict	34.758592912426224	True		
+TRIAL_A	scipy_minimize	default	14.752618780981873	True		
+TRIAL_A	scipy_minimize	strict	17.666179176236042	True		
+TRIAL_A	iminuit	default	12.924435753989444	True		
+TRIAL_A	iminuit	strict	1116.6105245860556	False	RuntimeWarning: overflow encountered in exp	
+TRIAL_A	sklearn	default	4.884780766535262	True		
+TRIAL_A	sklearn	strict	28.706856458484975	True		
+TRIAL_B	statsmodels	default	23.390340219643587	True		
+TRIAL_B	statsmodels	strict	33.77907129772728	True		
+TRIAL_B	scipy_minimize	default	15.41392382942715	True		
+TRIAL_B	scipy_minimize	strict	17.937003799429874	True		
+TRIAL_B	iminuit	default	12.564210776966195	True		
+TRIAL_B	iminuit	strict	18.225686011641653	True		
+TRIAL_B	sklearn	default	4.860968194495992	True		
+TRIAL_B	sklearn	strict	28.69719303907949	True		
+TRIAL_ONE	statsmodels	default	2.799821872992299	True		
+TRIAL_ONE	statsmodels	strict	2.7998218726981596	False		
+TRIAL_ONE	scipy_minimize	default	2.79982292641527	True		
+TRIAL_ONE	scipy_minimize	strict	2.799822326575116	False		
+TRIAL_ONE	iminuit	default	2.7988450222670025	True		
+TRIAL_ONE	iminuit	strict	2.799824730944006	True		
+TRIAL_ONE	sklearn	default	2.7642625495753452	True		
+TRIAL_ONE	sklearn	strict	2.7998218726981374	True		
+UNIX_RAW	statsmodels	default	3.2514968656414264e-08	True		
+UNIX_RAW	statsmodels	strict	3.251496865641426e-08	True		
+UNIX_RAW	scipy_minimize	default	4.1738250328531694e-08	False		
+UNIX_RAW	scipy_minimize	strict	4.1738250328531694e-08	False		
+UNIX_RAW	iminuit	default	3.2518067730636914e-08	True		
+UNIX_RAW	iminuit	strict	3.2514966971681706e-08	True		
+UNIX_RAW	sklearn	default	0.0	True		
+UNIX_RAW	sklearn	strict	0.0	True	LinAlgWarning: The inner solver of NewtonCholeskySolver stumbled upon a singular or very ill-conditioned 	
+YEAR_RAW	statsmodels	default	1.0260943748717015	True		
+YEAR_RAW	statsmodels	strict	1.026094374871846	True		
+YEAR_RAW	scipy_minimize	default	0.9771864553235651	False		
+YEAR_RAW	scipy_minimize	strict	0.9771864553235651	False		
+YEAR_RAW	iminuit	default	1.0258375267820212	True		
+YEAR_RAW	iminuit	strict	1.0260943814658503	True		
+YEAR_RAW	sklearn	default	0.0	True		
+YEAR_RAW	sklearn	strict	1.0260943748717073	True		
+ZEROS_CRABS	statsmodels	default	0.16404508717492297	True		
+ZEROS_CRABS	statsmodels	strict	0.16404508717492325	True		
+ZEROS_CRABS	scipy_minimize	default	0.16404402928514586	False		
+ZEROS_CRABS	scipy_minimize	strict	0.16404402928514586	False		
+ZEROS_CRABS	iminuit	default	0.16399850731465868	True		
+ZEROS_CRABS	iminuit	strict	0.16404508646701518	True		
+ZEROS_CRABS	sklearn	default	0.16404508643464047	True		
+ZEROS_CRABS	sklearn	strict	0.16404508717492325	True		
+ZEROS_DEATHS	statsmodels	default	0.2565235937179146	True		
+ZEROS_DEATHS	statsmodels	strict	0.25652359371791494	True		
+ZEROS_DEATHS	scipy_minimize	default	0.25652349090441884	True		
+ZEROS_DEATHS	scipy_minimize	strict	0.25652349153403575	False		
+ZEROS_DEATHS	iminuit	default	0.2565121787994565	True		
+ZEROS_DEATHS	iminuit	strict	0.2565235875415724	True		
+ZEROS_DEATHS	sklearn	default	0.25652360953997916	True		
+ZEROS_DEATHS	sklearn	strict	0.25652359371791494	True	ConvergenceWarning: Newton solver did not converge after 1000 iterations.	
+ZEROS_ELEPHANTS	statsmodels	default	0.06869280931508052	True		
+ZEROS_ELEPHANTS	statsmodels	strict	0.06869280931209351	True		
+ZEROS_ELEPHANTS	scipy_minimize	default	0.06869257276410218	True		
+ZEROS_ELEPHANTS	scipy_minimize	strict	0.06869257276253381	False		
+ZEROS_ELEPHANTS	iminuit	default	0.06869358641119833	True		
+ZEROS_ELEPHANTS	iminuit	strict	0.06869271543813052	True		
+ZEROS_ELEPHANTS	sklearn	default	0.06869294390900305	True		
+ZEROS_ELEPHANTS	sklearn	strict	0.0686928093120935	True		

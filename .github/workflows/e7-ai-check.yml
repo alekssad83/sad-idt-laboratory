@@ -1,0 +1,41 @@
+name: e7-ai-check
+# Protocol: comparison/e7/PROTOCOL_E7.txt
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    name: E7 Laboratory checks the answers of AI systems
+    runs-on: macos-15-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Files match the manifest
+        run: |
+          shasum -a 256 -c MANIFEST_SHA256.txt > /dev/null
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - name: Install Laboratory 1.0
+        run: bash addon/setup_lab.sh "$(python -c 'import sys; print(sys.executable)')" "$HOME/lab10"
+      - name: Run and compare
+        run: |
+          python -m pip install --quiet mpmath==1.4.1
+          python comparison/e7/make_jobs.py comparison/e7/tasks.json "$HOME/jobs"
+          python comparison/e6/run_lab.py "$HOME/lab10/lab" "$HOME/jobs" "$HOME/e7-lab"
+          mkdir pack
+          python comparison/e7/score.py comparison/e7/tasks.json "$HOME/e7-lab/LAB.tsv" comparison/e7/answers pack/E7_RESULTS.txt
+      - name: Pack results
+        if: ${{ always() }}
+        run: |
+          mkdir -p pack
+          tar -czf pack/e7-lab.tar.gz -C "$HOME" e7-lab
+      - uses: actions/upload-artifact@v7
+        if: ${{ always() }}
+        with:
+          name: e7-results
+          path: pack/

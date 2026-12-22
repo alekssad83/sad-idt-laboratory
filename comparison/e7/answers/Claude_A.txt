@@ -1,0 +1,35 @@
+For independent Poisson counts with mean A·exp(-λt), setting both score equations to zero and eliminating A gives one equation for λ:
+
+Σ t·y / Σ y = Σ t·e^(-λt) / Σ e^(-λt)
+
+The right side decreases strictly in λ, so there is at most one solution. For t = 0, 1, …, n-1 it simplifies to
+
+1/(e^λ - 1) - n/(e^(nλ) - 1) = m, where m = Σty/Σy.
+
+I solved each case by Newton's method by hand.
+
+| | n | Σy | Σty | m | λ |
+|---|---|---|---|---|---|
+| Q1 | 8 | 1378 | 2269 | 1.6465893 | 0.4142158 |
+| Q2 | 10 | 33 | 48 | 1.4545455 | 0.5059579 |
+| Q3 (t - 2014) | 10 | 279 | 769 | 2.7562724 | 0.2294403 |
+| Q5 | 12 | 52 | 126 | 2.4230769 | 0.3146133 |
+| Q6 (direct sums) | 12 | 578386 | 1950223.5 | 3.3718373 | 0.1365110 |
+
+**Q3:** Shifting the time origin only rescales A, so λ is unchanged.
+
+**Q4:** All the counts are at t = 0, so m = 0. The right side of the equation is positive for every finite λ and approaches 0 only as λ → ∞. The likelihood keeps increasing with λ, so no finite estimate exists.
+
+**Q5:** The maximum-likelihood estimate is 0.314613, or 0.315 to 3 significant digits. The reported 0.2757 is therefore wrong.
+
+**Q6:** At λ = 0.137, the sums are Σe^(-λt) = 5.9175409 and Σt·e^(-λt) = 19.9036890. Their ratio is 3.3635068 and the variance of t under those weights is 16.99996. The Newton step with a second-order correction is -0.000489014, which gives λ = 0.136511.
+
+Q1 = 0.414216
+Q2 = 0.505958
+Q3 = 0.229440
+Q4 = NONE
+Q5 = 0.314613
+Q5 REPORTED VALUE = WRONG
+Q6 = 0.136511
+MODEL = Claude Opus 5.6
+CODE USED = NO

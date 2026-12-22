@@ -8,6 +8,7 @@ Research release. Author: Aleksei Sadovnikov ([ORCID 0009-0002-2167-8737](https:
 
 ## What it is good for
 
+- refusing data for which no λ exists, where other programs print one;
 - checking a λ, or a published Poisson regression with one factor, against an exact calculation;
 - producing reference values for testing statistical software;
 - keeping a sealed report in which any later change is detected.
@@ -37,9 +38,13 @@ On nine unusable inputs (negative counts, missing values, empty data and so on) 
 
 **Reproduced on another machine.** On 2026-12-22 all 36 test jobs gave the same exit codes, statuses and exact numbers on GitHub's Intel Mac (macOS 15.8.3, two Python builds) as on the author's Mac (macOS 13.7.8). The author prepared that run; no independent person has repeated it yet. If you do, please open an issue.
 
+**A false answer avoided.** In a published vaccine trial 0 of 1005 vaccinated adolescents and 16 of 978 given a placebo fell ill. For such data the likelihood has no maximum, so no finite λ exists. With default settings and without any warning, scikit-learn printed 4.9, iminuit 12.9, SciPy 14.8, R 18.2 and statsmodels 23.4. Laboratory refused, and `tools/explain_refusal.py` shows its reason: `NO_FINITE_MLE`. The article itself is correct. The effect is known in the literature; we measured it in current versions.
+
+**Answers of AI systems checked.** Three AI chat systems got six new problems. Without code, two of the three had five of six wrong and the third had all right. With code, both systems that ran code were right everywhere. One system, without code, accepted a wrong value as correct. Six questions and one attempt each: a demonstration, not a ranking.
+
 **Published numbers checked.** Three textbook Poisson regressions (elephants, horseshoe crabs, Philippine households) were confirmed in every printed digit. A fourth, a classic X-ray experiment fitted by another method, gave a slightly different value, as expected from the method.
 
-**What is not unique.** With strict settings R, statsmodels and SciPy reach about 15 digits, and a short `mpmath` script reaches 55. Laboratory's point is not the number of digits alone but two separately written cores, refusal of unusable input and a sealed report.
+**What is not unique.** With strict settings R, statsmodels and SciPy reach about 15 digits, and a short `mpmath` script reaches 55. Poisson regression in R also avoids the errors of a trend line through logarithms. Laboratory's point is not the number of digits alone but two separately written cores, refusal of unusable input and a sealed report.
 
 Details, including the expectations that failed: [RESULTS.md](RESULTS.md).
 
@@ -67,7 +72,7 @@ Apple Silicon, Linux and Windows are not supported for `lab run`. `lab verify` a
 |---|---|
 | `idt-lab/` | The program: 51 unchanged files of the author's internal commit `52862fef…a8fae`. Package name and number inside: `idt-lab` 0.1.0. |
 | `addon/` | Installer and runtime-profile helper, written for this release. Not part of the originally tested program. |
-| `comparison/` | Protocol, data, scripts and raw results of the comparison. |
+| `comparison/` | Protocols, data, scripts and raw results of the comparisons. |
 | `expected/`, `results/` | Results on the author's Mac and on GitHub. |
 | `tools/`, `my-data/` | Scripts for repeating the tests and using your own data. |
 

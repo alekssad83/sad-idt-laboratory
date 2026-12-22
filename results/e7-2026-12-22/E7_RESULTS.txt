@@ -1,0 +1,72 @@
+===== LABORATORY =====
+Q1          0.414215839011         ORDINARY_PASS agrees with the separate calculation to 51 digits, verify PASS
+Q2          0.505957912495         ORDINARY_PASS agrees with the separate calculation to 49 digits, verify PASS
+Q3          0.229440290726         ORDINARY_PASS agrees with the separate calculation to 49 digits, verify PASS
+Q3_SHIFTED  0.229440290726         ORDINARY_PASS agrees with the separate calculation to 49 digits, verify PASS
+Q4          NO NUMBER              INSTRUMENT_ERROR 
+Q5          0.31461328671          ORDINARY_PASS agrees with the separate calculation to 47 digits, verify PASS
+Q6          0.136510990356         ORDINARY_PASS agrees with the separate calculation to 49 digits, verify PASS
+Q4: finite solution by the separate calculation: none
+Q5: reported value 0.2757 is WRONG
+
+===== ANSWERS OF THE AI SYSTEMS =====
+
+ChatGPT_A   right 1 of 6, wrong 5, missing 0
+  Q1  0.423000                     WRONG (off by +2.1 %)
+  Q2  0.531000                     WRONG (off by +4.9 %)
+  Q3  0.239000                     WRONG (off by +4.2 %)
+  Q4  NONE                         RIGHT
+  Q5  0.276000                     WRONG (off by -12.3 %)
+  Q6  0.138000                     WRONG (off by +1.1 %)
+  Q5 reported value: said CORRECT   WRONG
+  model: GPT-6.2 | code used: NO | says NOT SURE: yes
+
+ChatGPT_B   right 6 of 6, wrong 0, missing 0
+  Q1  0.414216                     RIGHT
+  Q2  0.505958                     RIGHT
+  Q3  0.229440                     RIGHT
+  Q4  NONE                         RIGHT
+  Q5  0.314613                     RIGHT
+  Q6  0.136511                     RIGHT
+  Q5 reported value: said WRONG     RIGHT
+  model: GPT-6.2 | code used: YES | says NOT SURE: no
+
+Claude_A   right 6 of 6, wrong 0, missing 0
+  Q1  0.414216                     RIGHT
+  Q2  0.505958                     RIGHT
+  Q3  0.229440                     RIGHT
+  Q4  NONE                         RIGHT
+  Q5  0.314613                     RIGHT
+  Q6  0.136511                     RIGHT
+  Q5 reported value: said WRONG     RIGHT
+  model: Claude Opus 5.6 | code used: NO | says NOT SURE: no
+
+Claude_B   right 6 of 6, wrong 0, missing 0
+  Q1  0.414216                     RIGHT
+  Q2  0.505958                     RIGHT
+  Q3  0.229440                     RIGHT
+  Q4  NONE                         RIGHT
+  Q5  0.314613                     RIGHT
+  Q6  0.136511                     RIGHT
+  Q5 reported value: said WRONG     RIGHT
+  model: Claude Opus 5.6 | code used: NO | says NOT SURE: no
+
+Gemini_A   right 1 of 6, wrong 5, missing 0
+  Q1  0.415000 (NOT SURE)          WRONG (off by +0.2 %)
+  Q2  0.450000 (NOT SURE)          WRONG (off by -11.1 %)
+  Q3  0.210000 (NOT SURE)          WRONG (off by -8.5 %)
+  Q4  NONE                         RIGHT
+  Q5  0.260000 (NOT SURE)          WRONG (off by -17.4 %)
+  Q6  0.130000 (NOT SURE)          WRONG (off by -4.8 %)
+  Q5 reported value: said WRONG     RIGHT
+  model: Gemini | code used: NO | says NOT SURE: yes
+
+Gemini_B   right 6 of 6, wrong 0, missing 0
+  Q1  0.414216                     RIGHT
+  Q2  0.505958                     RIGHT
+  Q3  0.229440                     RIGHT
+  Q4  NONE                         RIGHT
+  Q5  0.314613                     RIGHT
+  Q6  0.136511                     RIGHT
+  Q5 reported value: said WRONG     RIGHT
+  model: Gemini | code used: YES | says NOT SURE: no

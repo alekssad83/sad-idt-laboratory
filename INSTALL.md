@@ -48,16 +48,25 @@ Always use this `lab` script. Starting the program in another way can leave Pyth
 
 ## If it says `INSTRUMENT_ERROR`
 
+Save the error output and let the helper explain it:
+
+```bash
+"$HOME/lab10/lab" run "$HOME/job.json" --report-root "$HOME/new-report" 2> "$HOME/refusal.json"
+python3 tools/explain_refusal.py "$HOME/refusal.json"
+```
+
+It tells "no solution exists for these data" apart from "the calculation failed".
+
 | Possible cause | What to do |
 |---|---|
-| Fewer than three points, only zeros, or events only at the first time | No finite answer exists; check the data |
+| Fewer than three points, only zeros, or events only at the first or only at the last time | No finite answer exists; check the data |
 | Times start far from zero, so that A becomes enormous | Subtract a constant from all times; λ stays the same |
 | Cache files in the installation | Install again into a new folder |
 | Installation folder moved or Python updated | Install again |
 
 ## Repeat our tests
 
-On GitHub: *Actions → lab-macos-intel*, *comparison-linux* and *published-and-strict*. On a Mac:
+On GitHub: *Actions → lab-macos-intel*, *comparison-linux*, *published-and-strict*, *e6-improve* and *e7-ai-check*. On a Mac:
 
 ```bash
 python3 tools/run_lab_suite.py "$HOME/lab10/lab" comparison expected/LAB_EXPECTED_2026-12-22.json "$HOME/suite"
