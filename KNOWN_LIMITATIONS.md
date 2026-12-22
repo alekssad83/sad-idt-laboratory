@@ -19,7 +19,7 @@ These apply to the code in `idt-lab/` (commit `52862fe`). They are recorded, not
 
 ## Precision
 
-10. **χ² with extremely large counts is not proven accurate.** In set L3-03 the first core returned about 7.6·10²²¹ instead of 1.175. Its own 50/70-digit self-check caught this and the run was refused.
+10. **χ² with extremely large counts is not proven accurate.** In set L3-03 the first core returned about 7.6·10²²¹ instead of 1.175. Its own 50/70-digit self-check caught this and the run was refused. Accuracy also depends on the data: the project records report an internal run in October 2026 of version 0.4 of the first core on 175 other cases, where the lowest agreement with the second core was 32.7 digits. That run is not part of this release.
 
 ## Messages
 

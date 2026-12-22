@@ -89,6 +89,7 @@ Correct digits of λ on the same 20 sets, with settings fixed in advance:
 - **High precision is not unique to Laboratory.** A short `mpmath` script gives even more digits. It solved L3-01, which Laboratory refuses; it failed on the 3000-point set, which Laboratory solves. Neither solved L3-03 in this test. What Laboratory adds is a second, separately written core with guaranteed intervals, refusal of unusable input, and a sealed report.
 - With strict settings statsmodels often says `converged=False` although its digits are right: the requested tolerance is below what 16-digit arithmetic can show. scikit-learn returned a wrong λ for L3-01 (times near 1,000,000) without an error.
 - The strict iminuit setting was one fixed choice; an expert may do better.
+- **The last digits of the 16-digit programs change from machine to machine.** A second GitHub run on the same day gave, for example, R 10.8-16.7 (median 15.4), statsmodels 10.9-15.8 (15.0) and scikit-learn 0.0-16.4 (12.9). The table shows the first run. The outcomes of the expectations did not change, and the Laboratory output of E4 was identical in both runs.
 
 ## The 21 expectations
 
