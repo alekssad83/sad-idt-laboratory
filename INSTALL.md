@@ -55,7 +55,11 @@ Save the error output and let the helper explain it:
 python3 tools/explain_refusal.py "$HOME/refusal.json"
 ```
 
-It tells "no solution exists for these data" apart from "the calculation failed".
+It tells "no solution exists for these data" apart from "the calculation failed". If all events lie at the first time, a lower limit for λ can still be given:
+
+```bash
+python3 tools/lower_limit.py "$HOME/job.json" "$HOME/refusal.json"
+```
 
 | Possible cause | What to do |
 |---|---|
@@ -66,7 +70,7 @@ It tells "no solution exists for these data" apart from "the calculation failed"
 
 ## Repeat our tests
 
-On GitHub: *Actions → lab-macos-intel*, *comparison-linux*, *published-and-strict*, *e6-improve* and *e7-ai-check*. On a Mac:
+On GitHub: *Actions → lab-macos-intel*, *comparison-linux*, *published-and-strict*, *e6-improve*, *e7-ai-check* and *e8-predict*. On a Mac:
 
 ```bash
 python3 tools/run_lab_suite.py "$HOME/lab10/lab" comparison expected/LAB_EXPECTED_2026-12-22.json "$HOME/suite"

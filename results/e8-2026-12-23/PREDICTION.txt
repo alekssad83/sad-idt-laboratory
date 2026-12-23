@@ -1,0 +1,28 @@
+MAIN  lambda 0.37967 +- 0.02889 per us, lifetime 2.634 us
+   bin 2.6-3.1 us: predicted share 19.26 %
+   bin 3.1-3.6 us: predicted share 15.93 %
+   bin 3.6-4.1 us: predicted share 13.18 %
+   bin 4.1-4.6 us: predicted share 10.90 %
+   bin 4.6-5.1 us: predicted share 9.02 %
+   bin 5.1-5.6 us: predicted share 7.46 %
+   bin 5.6-6.1 us: predicted share 6.17 %
+   bin 6.1-6.6 us: predicted share 5.10 %
+   bin 6.6-7.1 us: predicted share 4.22 %
+   bin 7.1-7.6 us: predicted share 3.49 %
+   bin 7.6-8.1 us: predicted share 2.89 %
+   bin 8.1-8.6 us: predicted share 2.39 %
+WIDE  lambda 0.47633 +- 0.01843 per us, lifetime 2.099 us
+   bin 1.0-1.5 us: predicted share 21.98 %
+   bin 1.5-2.0 us: predicted share 17.32 %
+   bin 2.0-2.5 us: predicted share 13.65 %
+   bin 2.5-3.0 us: predicted share 10.76 %
+   bin 3.0-3.5 us: predicted share 8.48 %
+   bin 3.5-4.0 us: predicted share 6.68 %
+   bin 4.0-4.5 us: predicted share 5.26 %
+   bin 4.5-5.0 us: predicted share 4.15 %
+   bin 5.0-5.5 us: predicted share 3.27 %
+   bin 5.5-6.0 us: predicted share 2.58 %
+   bin 6.0-6.5 us: predicted share 2.03 %
+   bin 6.5-7.0 us: predicted share 1.60 %
+   bin 7.0-7.5 us: predicted share 1.26 %
+   bin 7.5-8.0 us: predicted share 0.99 %

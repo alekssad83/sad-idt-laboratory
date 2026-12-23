@@ -42,6 +42,10 @@ On nine unusable inputs (negative counts, missing values, empty data and so on) 
 
 **Answers of AI systems checked.** Three AI chat systems got six new problems. Without code, two of the three had five of six wrong and the third had all right. With code, both systems that ran code were right everywhere. One system, without code, accepted a wrong value as correct. Six questions and one attempt each: a demonstration, not a ranking.
 
+**A prediction tested on real data.** From raw muon decay times measured by one student group in 2022, Laboratory's λ predicted how the decays of another group in 2026 would be distributed; the prediction was stored before the 2026 data were fetched. In the main time window 11 of 12 intervals fell into the predicted 95 % bands. In a wider window that includes early times only 10 of 14 did, so the simple model fails there. Laboratory has no background term.
+
+**A limit where no number exists.** For the vaccine data above, `tools/lower_limit.py` adds: the reduction of risk is at least 74.8 % (the article, which uses follow-up time, gives 75.3 %).
+
 **Published numbers checked.** Three textbook Poisson regressions (elephants, horseshoe crabs, Philippine households) were confirmed in every printed digit. A fourth, a classic X-ray experiment fitted by another method, gave a slightly different value, as expected from the method.
 
 **What is not unique.** With strict settings R, statsmodels and SciPy reach about 15 digits, and a short `mpmath` script reaches 55. Poisson regression in R also avoids the errors of a trend line through logarithms. Laboratory's point is not the number of digits alone but two separately written cores, refusal of unusable input and a sealed report.

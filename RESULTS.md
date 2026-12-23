@@ -1,4 +1,4 @@
-# Results of the comparisons E1-E7
+# Results of the comparisons E1-E8
 
 The protocol with 13 hypotheses was written and committed on 2026-12-02 (08:00 UTC), before the comparison runs. The commit was in a private repository, so outsiders have only the author's statement for this date. The original protocol is in Russian: [`comparison/PROTOCOL_E1_E3_v0_1.txt`](comparison/PROTOCOL_E1_E3_v0_1.txt). What was seen while debugging after registration is disclosed in `comparison/NOTES_AFTER_REGISTRATION.txt`.
 
@@ -146,7 +146,35 @@ Protocol: [`comparison/e7/PROTOCOL_E7.txt`](comparison/e7/PROTOCOL_E7.txt). Six 
 - In this test an AI system that really runs code was as good as needed for 3 digits. What it does not give is a sealed report that others can check.
 - Six problems, three systems, one attempt: a demonstration, not a ranking. The questions were written by Claude, and a Claude model of the same version was one of those tested, in a separate chat. Whether the systems really used no code cannot be checked. The full answers are in `comparison/e7/answers/`.
 
-## The 36 expectations
+## E8. A prediction, and a limit where no number exists
+
+Protocol: [`comparison/e8/PROTOCOL_E8.md`](comparison/e8/PROTOCOL_E8.md). Output: `results/e8-2026-12-23/`. Data: raw files of two student experiments with cosmic-ray muons, [2022](https://github.com/p-mucha/Muon-Lifetime-Experiment) and [2026](https://github.com/BoogyWinterfell/muon-lifetime-lab). They have no licence, so only our counts per time interval are included. The first attempt ended without running any step, because GitHub had no Mac available; the run was repeated on the same commit.
+
+**A. Prediction.** λ from 2022 predicts the shares of the 2026 decays; the prediction was uploaded two seconds before the 2026 data were fetched.
+
+| | Main window 2.6-8.6 µs | Wider window 1.0-8.0 µs |
+|---|---|---|
+| Decays 2022 / 2026 | 513 / 1519 | 1173 / 3161 |
+| Intervals inside the predicted 95 % band | **11 of 12** | **10 of 14** |
+| Test of all intervals together (made afterwards) | p = 0.12 | p = 0.002 |
+| Lifetime 2022, Laboratory | 2.63 ± 0.20 µs | 2.10 ± 0.08 µs |
+| Lifetime 2026, Laboratory | 2.49 ± 0.11 µs | 2.33 ± 0.06 µs |
+| Lifetime 2026 with a background constant, separate fit | 2.27 ± 0.10 µs | 2.20 ± 0.06 µs |
+
+- The prediction held in the main window, exactly at the limit set beforehand, and **failed in the wider one**. Likely reasons are background and the early times, which the 2022 group itself did not trust; the test cannot tell.
+- Without a background term the 2026 lifetime comes out too long; the accepted value for the free muon is 2.197 µs. For real decay data a background term matters more than extra digits, and Laboratory does not have one.
+- This is a demonstration with known physics, not a discovery.
+
+**B. Limit.** When all events lie at the first time, no λ exists, but small values can be excluded. The method is the standard exact one (Clopper and Pearson 1934).
+
+| Data | Lower end of the 95 % interval for 1 − exp(−λ) | Published, with follow-up time |
+|---|---|---|
+| Vaccine trial, 0 of 1005 and 16 of 978 | 74.8 % | 75.3 % |
+| Same trial, 0 of 1119 and 18 of 1110 | 77.4 % | 78.1 % |
+
+In simulations the limit was wrong in at most 0.07 % of 20000 series per plan, against 2.5 % allowed: it is cautious for such small numbers.
+
+## The 42 expectations
 
 ### E1-E3: 13 hypotheses
 
@@ -206,7 +234,18 @@ Six confirmed, four partly, three not.
 | H7.4 | Most answers to the problem without a solution are NONE | **Yes.** All |
 | H7.5 | Laboratory answers all but Q4 and refuses Q3 as given | **Partly.** It answered Q3 as given |
 
-Together: 21 confirmed, 8 partly, 7 not. All were written by an AI system (Claude). The scripts of E6 had been tried on invented data before its expectations were written, so those are not blind.
+### E8: 6 expectations
+
+| | Expected | Outcome |
+|---|---|---|
+| H8.1 | Laboratory answers for both data sets | **Yes** |
+| H8.2 | Main window: at least 11 of 12 intervals inside the band | **Yes.** Exactly 11 |
+| H8.3 | λ of 2022 and 2026 differ by less than 2 standard errors | **Yes.** 0.65 (wider window: 2.2) |
+| H8.4 | Without background term the 2026 lifetime is above 2.197 µs | **Yes.** 2.49 |
+| H8.5 | With background constant it is within 2 standard errors of 2.197 | **Yes.** 0.8 |
+| H8.6 | Trial limit within 1 percentage point of the published one | **Yes.** 0.5; a similar value was known beforehand |
+
+Together: 27 confirmed, 8 partly, 7 not. All were written by an AI system (Claude). The scripts of E6 had been tried on invented data before its expectations were written, so those are not blind.
 
 ## Reproduction
 
@@ -233,6 +272,7 @@ All 20 E1 sets are synthetic (`comparison/scripts/crd_generate_001.py`). Several
 - Baker S., Cousins R. D. (1984). *Nucl. Instrum. Methods* 221, 437-442. [doi:10.1016/0167-5087(84)90016-4](https://doi.org/10.1016/0167-5087(84)90016-4)
 - Johansson F. (2017). Arb. *IEEE Trans. Computers* 66(8), 1281-1292. [doi:10.1109/TC.2017.2690633](https://doi.org/10.1109/TC.2017.2690633)
 - Santos Silva J. M. C., Tenreyro S. (2011). poisson: Some convergence issues. *Stata Journal* 11(2), 215-225.
+- Clopper C. J., Pearson E. S. (1934). The use of confidence or fiducial limits illustrated in the case of the binomial. *Biometrika* 26, 404-413.
 - Correia S., Guimarães P., Zylkin T. Verifying the existence of maximum likelihood estimates for generalized linear models. [arXiv:1903.01633](https://arxiv.org/abs/1903.01633)
 - O'Hara R. B., Kotze D. J. (2010). Do not log-transform count data. *Methods in Ecology and Evolution* 1, 118-122. [doi:10.1111/j.2041-210X.2010.00021.x](https://doi.org/10.1111/j.2041-210X.2010.00021.x)
 - NIST Statistical Reference Datasets: <https://www.itl.nist.gov/div898/strd/>

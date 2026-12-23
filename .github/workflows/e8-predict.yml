@@ -1,0 +1,74 @@
+name: e8-predict
+# Protocol: comparison/e8/PROTOCOL_E8.md
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SET_2022: 59cd3c962c130d6d415a09eb45838b5f4c14571d
+  SET_2026: 6a2fbc10baf31e04221f20049e9ec0dacb70cf7f
+
+jobs:
+  mac:
+    name: E8 prediction, then comparison
+    runs-on: macos-15-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - name: Files match the manifest
+        run: |
+          shasum -a 256 -c MANIFEST_SHA256.txt > /dev/null
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - name: Install Laboratory 1.0
+        run: |
+          bash addon/setup_lab.sh "$(python -c 'import sys; print(sys.executable)')" "$HOME/lab10"
+          python -m pip install --quiet numpy==2.5.5 scipy==1.18.1
+          mkdir pack
+          python -m pip freeze > pack/pip-freeze.txt
+      - name: Prediction from the 2022 data only
+        run: |
+          git init -q "$HOME/d2022"
+          git -C "$HOME/d2022" fetch -q --depth 1 https://github.com/p-mucha/Muon-Lifetime-Experiment "$SET_2022"
+          git -C "$HOME/d2022" checkout -q FETCH_HEAD
+          python comparison/e8/muon.py jobs Y2022 "$HOME/j2022" "$HOME"/d2022/Data/*.data
+          python comparison/e6/run_lab.py "$HOME/lab10/lab" "$HOME/j2022" "$HOME/l2022"
+          python comparison/e8/muon.py predict "$HOME/l2022/LAB.tsv" "$HOME/j2022" pack/PREDICTION.json | tee pack/PREDICTION.txt
+          shasum -a 256 pack/PREDICTION.json
+          date -u
+      - uses: actions/upload-artifact@v7
+        with:
+          name: e8-prediction
+          path: pack/
+      - name: Now fetch the 2026 data and compare
+        run: |
+          date -u
+          git init -q "$HOME/d2026"
+          git -C "$HOME/d2026" fetch -q --depth 1 https://github.com/BoogyWinterfell/muon-lifetime-lab "$SET_2026"
+          git -C "$HOME/d2026" checkout -q FETCH_HEAD
+          python comparison/e8/muon.py jobs Y2026 "$HOME/j2026" "$HOME"/d2026/*"Real Measurement.data"
+          python comparison/e6/run_lab.py "$HOME/lab10/lab" "$HOME/j2026" "$HOME/l2026"
+          python comparison/e8/muon.py compare pack/PREDICTION.json "$HOME/l2022/LAB.tsv" "$HOME/l2026/LAB.tsv" "$HOME/j2022" "$HOME/j2026" pack/E8_RESULTS.txt
+      - name: Limits
+        run: |
+          cp -R comparison/e8/jobs "$HOME/jb"
+          python comparison/e6/run_lab.py "$HOME/lab10/lab" "$HOME/jb" "$HOME/lb"
+          { echo; echo "===== B. LIMIT WHERE NO NUMBER EXISTS ====="
+            for c in TRIAL_A TRIAL_B ONLY_FIRST; do python tools/lower_limit.py "$HOME/jb/$c.job.json" "$HOME/lb/$c/stderr.json"; done
+            echo "Published for the trial (with follow-up time): 75.3 % and 78.1 %"
+            python tools/lower_limit.py --simulate; } | tee -a pack/E8_RESULTS.txt
+      - name: Pack results
+        if: ${{ always() }}
+        run: |
+          cd "$HOME"
+          tar -czf e8-lab.tar.gz $(ls -d j2022 l2022 j2026 l2026 jb lb 2>/dev/null)
+          mv e8-lab.tar.gz "$GITHUB_WORKSPACE/pack/"
+      - uses: actions/upload-artifact@v7
+        if: ${{ always() }}
+        with:
+          name: e8-results
+          path: pack/
