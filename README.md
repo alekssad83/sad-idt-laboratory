@@ -86,4 +86,5 @@ Apple Silicon, Linux and Windows are not supported for `lab run`. `lab verify` a
 
 - [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)
 - [AI_USE.md](AI_USE.md): developed jointly by the author, as source of the idea, chief controller and orchestrator, with ChatGPT, Claude, Claude Code and Codex. The AI systems wrote the code.
+- [HISTORY.md](HISTORY.md): dates of the first comparisons
 - [CHANGELOG.md](CHANGELOG.md), [NOTICE](NOTICE), [CITATION.cff](CITATION.cff)
