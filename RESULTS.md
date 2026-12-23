@@ -93,7 +93,7 @@ Correct digits of λ on the same 20 sets, with settings fixed in advance:
 
 ## E6. Results improved or corrected
 
-Protocol: [`comparison/e6/PROTOCOL_E6.md`](comparison/e6/PROTOCOL_E6.md). Full output: `results/e6-2026-12-22/`. None of the three problems is our discovery; new is the measurement with current program versions.
+Protocol: [`comparison/e6/PROTOCOL_E6.md`](comparison/e6/PROTOCOL_E6.md). Full output: `results/e6-2026-12-22/`. None of the three problems is our discovery; new is the measurement with current program versions. Tools that detect case A exist, for example `ppmlhdfe` for Stata and, since version 0.5.0 of 2026-12-16, the R package [detectseparation](https://github.com/ikosmidis/detectseparation); we have not tested them.
 
 **A. An answer where none exists.** All events lie in one group or at one end of the time. Printed λ, default settings; "!" means that the program itself reported a problem:
 
