@@ -1,0 +1,100 @@
+name: e11-separation
+# Protocol: comparison/e11/PROTOCOL_E11.md
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  package:
+    name: E11 tables and detectseparation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - name: Files match the list
+        run: sha256sum --quiet -c MANIFEST_SHA256.txt
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.6.2"
+          use-public-rspm: true
+      - name: Install detectseparation 0.5.0 from CRAN
+        run: |
+          python -m pip install --quiet mpmath==1.4.1
+          Rscript -e 'install.packages("remotes"); remotes::install_version("detectseparation", version = "0.5.0", upgrade = "never"); stopifnot(packageVersion("detectseparation") == "0.5.0")'
+      - name: Run
+        run: |
+          mkdir out
+          python comparison/e11/make_cases.py cases 20270101
+          Rscript comparison/e11/pair.R cases out/PAIR.tsv out/FACTORS.tsv | tee out/session.txt
+          Rscript comparison/e11/example.R | tee out/EXAMPLE.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: e11-cases
+          path: cases/
+      - uses: actions/upload-artifact@v7
+        if: ${{ always() }}
+        with:
+          name: e11-package
+          path: out/
+
+  laboratory:
+    name: E11 Laboratory
+    needs: package
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - name: Install Laboratory 1.0
+        run: bash addon/setup_lab.sh "$(python -c 'import sys; print(sys.executable)')" "$HOME/lab10"
+      - name: Run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n e11-cases -D "$HOME/cases"
+          python comparison/e11/run_lab.py "$HOME/lab10/lab" tools/explain_refusal.py "$HOME/cases" "$HOME/e11-lab"
+      - name: Pack results
+        if: ${{ always() }}
+        run: |
+          mkdir pack
+          tar -czf pack/e11-lab.tar.gz -C "$HOME" e11-lab
+          cp "$HOME/e11-lab/LAB.tsv" pack/
+      - uses: actions/upload-artifact@v7
+        if: ${{ always() }}
+        with:
+          name: e11-lab
+          path: pack/
+
+  judge:
+    name: E11 judge
+    needs: laboratory
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Judge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m pip install --quiet mpmath==1.4.1
+          for a in e11-cases e11-package e11-lab; do gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n "$a" -D "in/$a"; done
+          python comparison/e11/judge.py in/e11-cases in/e11-package/PAIR.tsv in/e11-package/FACTORS.tsv in/e11-lab/LAB.tsv E11_RESULTS.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: e11-results
+          path: E11_RESULTS.txt

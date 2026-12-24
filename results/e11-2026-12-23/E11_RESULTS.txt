@@ -1,0 +1,111 @@
+1. Does a finite estimate exist? right / wrong / no answer
+family          exists   detectseparation   Laboratory        
+small           yes      12 / 0 / 0         12 / 0 / 0        
+small           no       12 / 0 / 0         12 / 0 / 0        
+edge            yes      12 / 0 / 0         12 / 0 / 0        
+edge            no       12 / 0 / 0         12 / 0 / 0        
+bigcounts       yes      12 / 0 / 0         12 / 0 / 0        
+bigcounts       no       12 / 0 / 0         12 / 0 / 0        
+microstep       yes      12 / 0 / 0         12 / 0 / 0        
+microstep       no       12 / 0 / 0         12 / 0 / 0        
+year            yes      12 / 0 / 0         12 / 0 / 0        
+year            no       12 / 0 / 0         12 / 0 / 0        
+year_shifted    yes      12 / 0 / 0         12 / 0 / 0        
+year_shifted    no       12 / 0 / 0         12 / 0 / 0        
+mjd             yes      12 / 0 / 0         12 / 0 / 0        
+mjd             no       9 / 3 / 0          12 / 0 / 0        
+mjd_shifted     yes      12 / 0 / 0         12 / 0 / 0        
+mjd_shifted     no       12 / 0 / 0         12 / 0 / 0        
+jd              yes      12 / 0 / 0         12 / 0 / 0        
+jd              no       0 / 12 / 0         12 / 0 / 0        
+jd_shifted      yes      12 / 0 / 0         12 / 0 / 0        
+jd_shifted      no       12 / 0 / 0         12 / 0 / 0        
+unix            yes      12 / 0 / 0         12 / 0 / 0        
+unix            no       0 / 12 / 0         12 / 0 / 0        
+unix_shifted    yes      12 / 0 / 0         12 / 0 / 0        
+unix_shifted    no       12 / 0 / 0         12 / 0 / 0        
+all                      261 / 27 / 0       288 / 0 / 0       
+
+The other two methods of the package, wrong answers: {'lp_primal': 27, 'lp_dual': 27} no answer: {'lp_primal': 0, 'lp_dual': 0}
+
+2. Tables without an estimate for which the package says that one exists
+mjd-02         truth=no S=9.90344e-05 time column: finite             glm: lambda=27.776738027817835 converged=TRUE glm.fit: fitted rates numerically 0 occurred
+mjd-04         truth=no S=9.94102e-05 time column: finite             glm: lambda=28.110704106617952 converged=FALSE glm.fit: algorithm did not converge | glm.fit: fitted rates numericall
+mjd-22         truth=no S=9.9397e-05 time column: finite             glm: lambda=25.564658961872809 converged=TRUE glm.fit: fitted rates numerically 0 occurred
+jd-02          truth=no S=2.43805e-06 time column: finite             glm: lambda=2.9285876223976182 converged=FALSE glm.fit: algorithm did not converge
+jd-04          truth=no S=2.43878e-06 time column: finite             glm: lambda=2.1076087096390821 converged=FALSE glm.fit: algorithm did not converge
+jd-06          truth=no S=3.17011e-05 time column: finite             glm: lambda=0.032967033165103687 converged=FALSE glm.fit: algorithm did not converge
+jd-08          truth=no S=2.6829e-05 time column: finite             glm: lambda=0.12683138094784291 converged=FALSE glm.fit: algorithm did not converge
+jd-10          truth=no S=8.53549e-06 time column: finite             glm: lambda=0.66493068698165358 converged=FALSE glm.fit: algorithm did not converge
+jd-12          truth=no S=3.17009e-05 time column: finite             glm: lambda=0.03296703316842102 converged=FALSE glm.fit: algorithm did not converge
+jd-14          truth=no S=1.82921e-05 time column: finite             glm: lambda=0.17568518966881019 converged=FALSE glm.fit: algorithm did not converge
+jd-16          truth=no S=2.23512e-05 time column: finite             glm: lambda=0.14829306746712578 converged=FALSE glm.fit: algorithm did not converge
+jd-18          truth=no S=2.43891e-06 time column: finite             glm: lambda=2.9285876226458982 converged=FALSE glm.fit: algorithm did not converge
+jd-20          truth=no S=2.4386e-06 time column: finite             glm: lambda=2.9285876266837794 converged=FALSE glm.fit: algorithm did not converge
+jd-22          truth=no S=1.82863e-05 time column: finite             glm: lambda=0.17568518986817749 converged=FALSE glm.fit: algorithm did not converge
+jd-24          truth=no S=4.0644e-06 time column: finite             glm: lambda=1.6551512412023639 converged=FALSE glm.fit: algorithm did not converge
+unix-02        truth=no S=3.40756e-09 time column: aliased            glm: lambda=4.7993195886302225 converged=FALSE glm.fit: algorithm did not converge
+unix-04        truth=no S=3.40837e-09 time column: aliased            glm: lambda=4.7993233132023274 converged=FALSE glm.fit: algorithm did not converge
+unix-06        truth=no S=5.68166e-09 time column: aliased            glm: lambda=2.3913343660928033 converged=FALSE glm.fit: algorithm did not converge
+unix-08        truth=no S=8.51937e-09 time column: aliased            glm: lambda=1.3404581654733945 converged=FALSE glm.fit: algorithm did not converge
+unix-10        truth=no S=3.40735e-09 time column: aliased            glm: lambda=4.799324652731781 converged=FALSE glm.fit: algorithm did not converge
+unix-12        truth=no S=8.51819e-09 time column: aliased            glm: lambda=1.3404585614993929 converged=FALSE glm.fit: algorithm did not converge
+unix-14        truth=no S=4.43065e-08 time column: aliased            glm: lambda= converged=FALSE glm.fit: algorithm did not converge
+unix-16        truth=no S=2.04442e-08 time column: aliased            glm: lambda=0.066797476467557265 converged=FALSE glm.fit: algorithm did not converge
+unix-18        truth=no S=2.55573e-08 time column: aliased            glm: lambda=0.054684076745255272 converged=FALSE glm.fit: algorithm did not converge
+unix-20        truth=no S=3.4073e-09 time column: aliased            glm: lambda=4.7993265353927104 converged=FALSE glm.fit: algorithm did not converge
+unix-22        truth=no S=2.04527e-08 time column: aliased            glm: lambda=0.066797343013123275 converged=FALSE glm.fit: algorithm did not converge
+unix-24        truth=no S=5.16841e-08 time column: aliased            glm: lambda=8.2737447959296979 converged=FALSE glm.fit: algorithm did not converge | glm.fit: fitted rates numericall
+Set by set, the wrong answers are exactly the tables with S <= 1e-4: True
+Pair prints a lambda that does not exist, and glm reports convergence: 2 of 144 ; without any warning: 0
+Laboratory prints a lambda that does not exist: 0 of 144
+
+3. The number lambda, tables with an estimate: correct digits, smallest / median
+family          glm default      glm strict       Laboratory (passed)     
+small           10.9 / 12.7      14.2 / 15.1      46.8 / 49.5 (12 of 12)  
+edge            9.6 / 13.0       15.0 / 15.4      49.1 / 60.0 (12 of 12)  
+bigcounts       13.2 / 14.6      13.3 / 14.4      47.8 / 49.3 (12 of 12)  
+microstep       11.1 / 13.7      14.1 / 15.0      48.7 / 49.1 (12 of 12)  
+year            10.7 / 12.8      12.4 / 13.0      47.7 / 48.8 (5 of 12)   
+year_shifted    10.7 / 13.8      14.5 / 15.1      47.1 / 49.0 (12 of 12)  
+mjd             11.0 / 11.5      11.1 / 11.5      refused all 12          
+mjd_shifted     11.0 / 12.9      14.4 / 15.1      49.1 / 49.5 (12 of 12)  
+jd              9.4 / 10.0       9.6 / 10.4       refused all 12          
+jd_shifted      12.3 / 13.9      14.3 / 15.1      48.0 / 49.5 (12 of 12)  
+unix            6.7 / 7.3        6.9 / 7.4        refused all 12          
+unix_shifted    10.8 / 14.8      14.5 / 15.1      47.1 / 49.1 (12 of 12)  
+
+4. Unusable inputs
+bad-all_zero      Laboratory: INSTRUMENT_ERROR       package: TRUE   glm: lambda=1.8676418293495844e-15 converged=TRUE 
+bad-empty         Laboratory: INSTRUMENT_ERROR       package: ERROR  glm: lambda=- converged=ERROR no observations informative at iteration 1 | glm.fit: algori
+bad-equal_times   Laboratory: INSTRUMENT_ERROR       package: FALSE  glm: lambda=- converged=TRUE 
+bad-fractional    Laboratory: INVALID_INPUT          package: FALSE  glm: lambda=0.73622682751317536 converged=TRUE non-integer x = 4.500000
+bad-infinite      Laboratory: INVALID_INPUT          package: ERROR  glm: lambda=- converged=ERROR ERROR: cannot find valid starting values: please specify som
+bad-missing       Laboratory: INVALID_INPUT          package: FALSE  glm: lambda=0.74113639531775144 converged=TRUE 
+bad-negative      Laboratory: INVALID_INPUT          package: ERROR  glm: lambda=- converged=ERROR ERROR: negative values not allowed for the 'Poisson' family
+bad-one_point     Laboratory: INSTRUMENT_ERROR       package: FALSE  glm: lambda=- converged=TRUE 
+bad-text          Laboratory: INVALID_INPUT          package: ERROR  glm: lambda=- converged=ERROR ERROR: non-numeric argument to binary operator
+
+5. Several factors (the package alone)
+all cells have events          infinite=FALSE answer=FALSE
+no events among treated        infinite=TRUE answer=TRUE
+no events among old men        infinite=FALSE answer=FALSE
+the same, with interaction     infinite=TRUE answer=TRUE
+no events in two factors       infinite=TRUE answer=TRUE
+
+6. Median seconds per table, on different machines: pair 0.007, Laboratory 2.0
+
+Expectations:
+H11.1 yes
+H11.2 yes
+H11.3 yes
+H11.4 yes
+H11.5 yes
+H11.6 yes
+H11.7 yes
+H11.8 yes
+H11.9 yes
+H11.10 yes
+H11.11 yes
+H11.12 yes
+12 of 12 as expected

@@ -1,4 +1,6 @@
-# Results of the comparisons E1-E8
+# Results of the comparisons E1-E8, E11 and E13
+
+E9, E10 and E12 are separate experiments and not part of this release.
 
 The protocol with 13 hypotheses was written and committed on 2026-12-02 (08:00 UTC), before the comparison runs. The commit was in a private repository, so outsiders have only the author's statement for this date. The original protocol is in Russian: [`comparison/PROTOCOL_E1_E3_v0_1.txt`](comparison/PROTOCOL_E1_E3_v0_1.txt). What was seen while debugging after registration is disclosed in `comparison/NOTES_AFTER_REGISTRATION.txt`.
 
@@ -93,7 +95,7 @@ Correct digits of λ on the same 20 sets, with settings fixed in advance:
 
 ## E6. Results improved or corrected
 
-Protocol: [`comparison/e6/PROTOCOL_E6.md`](comparison/e6/PROTOCOL_E6.md). Full output: `results/e6-2026-12-22/`. None of the three problems is our discovery; new is the measurement with current program versions. Tools that detect case A exist, for example `ppmlhdfe` for Stata and, since version 0.5.0 of 2026-12-16, the R package [detectseparation](https://github.com/ikosmidis/detectseparation); we have not tested them.
+Protocol: [`comparison/e6/PROTOCOL_E6.md`](comparison/e6/PROTOCOL_E6.md). Full output: `results/e6-2026-12-22/`. None of the three problems is our discovery; new is the measurement with current program versions. Tools that detect case A exist, for example `ppmlhdfe` for Stata and, since version 0.5.0 of 2026-12-16, the R package [detectseparation](https://github.com/ikosmidis/detectseparation); we tested the second one in E11.
 
 **A. An answer where none exists.** All events lie in one group or at one end of the time. Printed λ, default settings; "!" means that the program itself reported a problem:
 
@@ -174,7 +176,44 @@ Protocol: [`comparison/e8/PROTOCOL_E8.md`](comparison/e8/PROTOCOL_E8.md). Output
 
 In simulations the limit was wrong in at most 0.07 % of 20000 series per plan, against 2.5 % allowed: it is cautious for such small numbers.
 
-## The 42 expectations
+## E11. The R package detectseparation on the same data
+
+2026-12-23. `detectseparation` 0.5.0 answers whether a finite estimate exists; it does not calculate it. So it was paired with R `glm` for the number. 288 simulated tables, half of them without a finite estimate; official run with new data after a disclosed rehearsal. Protocol: [`comparison/e11/PROTOCOL_E11.md`](comparison/e11/PROTOCOL_E11.md); raw results: `results/e11-2026-12-23/`.
+
+| Does a finite estimate exist? | detectseparation | Laboratory |
+|---|---|---|
+| Right | 261 | 288 |
+| Wrong | 27 | 0 |
+
+All 27 errors are tables without an estimate and with a distant zero of time: 12 of 12 with Julian Days, 12 of 12 with seconds since 1970, 3 of 12 with Modified Julian Dates. The cause was predicted from the source code: the package divides a column by its largest entry and compares the remaining margins with 1e-4. After subtracting the first time the package was right for all tables. For Laboratory's answer after a refusal the add-on `tools/explain_refusal.py` was used; the program itself prints only a general error.
+
+The number λ, tables with an estimate, fewest / median correct digits:
+
+| Times | `glm`, default | `glm`, strict | Laboratory |
+|---|---|---|---|
+| 0, 1, 2, ... | 10.9 / 12.7 | 14.2 / 15.1 | 46.8 / 49.5 (12 of 12) |
+| Calendar years | 10.7 / 12.8 | 12.4 / 13.0 | 47.7 / 48.8 (**5 of 12**) |
+| Modified Julian Dates | 11.0 / 11.5 | 11.1 / 11.5 | **refused all 12** |
+| Julian Days | 9.4 / 10.0 | 9.6 / 10.4 | **refused all 12** |
+| Seconds since 1970 | 6.7 / 7.3 | 6.9 / 7.4 | **refused all 12** |
+
+**Against Laboratory:** with raw dates `glm` gives a usable number and Laboratory mostly none. Shifting the times repairs this too (48 of 48 with at least 47 digits). The package was right in five problems with several factors, which Laboratory cannot treat, and took 0.007 s per table instead of 2.0 s. `glm` warned in all 27 cases, although it reported convergence in two of them.
+
+The finding was reported to the authors of the package in [issue 30](https://github.com/ikosmidis/detectseparation/issues/30) before it was published here.
+
+## E13. Two possible corrections, calculated
+
+2026-12-24. The author of `detectseparation` asked whether a stricter tolerance removes the errors and mentioned a warning for collinear columns. E13 calculated both on 120 other tables (Poisson, binomial, Poisson with a second factor), each with nine origins of time, 1080 in all. Laboratory is not involved. Protocol: [`comparison/e13/PROTOCOL_E13.md`](comparison/e13/PROTOCOL_E13.md); raw results: `results/e13-2026-12-24/`.
+
+| Tolerance | Missed, of 540 with separation | Of these not marked `aliased` by the package's rank check (1e-7) |
+|---|---|---|
+| 1e-4 (version 0.5.0) | 207 | 116 |
+| 1e-6 | 92 | 1 |
+| 1e-7 | 91 | 0 |
+
+The package gives no warning yet; the last column counts the misses that a warning tied to its rank check would not reach. There was no false alarm in the 540 cases without separation. `check_truth.py` decided the 120 base tables again by the general definition of separation, and `rank_check.R` read the package's own classification; both agreed with the main script in every case. They were added after another AI system (Gemini) had criticized a draft of these conclusions. **Three of the six expectations failed:** a trial run had suggested that 1e-6 is enough, and the official run with new tables contained one case where it is not.
+
+## The 42 expectations of E1-E8 and 18 of E11 and E13
 
 ### E1-E3: 13 hypotheses
 
@@ -245,7 +284,24 @@ Six confirmed, four partly, three not.
 | H8.5 | With background constant it is within 2 standard errors of 2.197 | **Yes.** 0.8 |
 | H8.6 | Trial limit within 1 percentage point of the published one | **Yes.** 0.5; a similar value was known beforehand |
 
-Together: 27 confirmed, 8 partly, 7 not. All were written by an AI system (Claude). The scripts of E6 had been tried on invented data before its expectations were written, so those are not blind.
+E1-E8 together: 27 confirmed, 8 partly, 7 not. All were written by an AI system (Claude). The scripts of E6 had been tried on invented data before its expectations were written, so those are not blind.
+
+### E11: 12 expectations
+
+All 12 confirmed in the official run. They were written after reading the source code of the package. In the rehearsal with other data one of them (H11.9, digits of `glm` with default settings) had failed. Two of them describe weaknesses of Laboratory: H11.7 (refuses all tables with day numbers and seconds) and H11.11 (cannot treat several factors).
+
+### E13: 6 expectations
+
+| | Expected | Outcome |
+|---|---|---|
+| H13.1 | Tolerance 1e-6: nothing missed at origins up to 1e7 | **No.** One table missed |
+| H13.2 | Smaller tolerances do not help further | **No.** That one table is found with 1e-7 |
+| H13.3 | At 1.76e9 every separated table is missed at every tolerance | **Yes** |
+| H13.4 | No false alarm | **Yes** |
+| H13.5 | With 1e-6 the warning covers every remaining miss | **No.** All but one; with 1e-7 all |
+| H13.6 | With 1e-4 it does not | **Yes.** 116 stay silent |
+
+They came from a trial run with other data, so they are not blind either. All experiments together: 42 confirmed, 8 partly, 10 not.
 
 ## Reproduction
 
@@ -275,4 +331,5 @@ All 20 E1 sets are synthetic (`comparison/scripts/crd_generate_001.py`). Several
 - Clopper C. J., Pearson E. S. (1934). The use of confidence or fiducial limits illustrated in the case of the binomial. *Biometrika* 26, 404-413.
 - Correia S., Guimarães P., Zylkin T. Verifying the existence of maximum likelihood estimates for generalized linear models. [arXiv:1903.01633](https://arxiv.org/abs/1903.01633)
 - O'Hara R. B., Kotze D. J. (2010). Do not log-transform count data. *Methods in Ecology and Evolution* 1, 118-122. [doi:10.1111/j.2041-210X.2010.00021.x](https://doi.org/10.1111/j.2041-210X.2010.00021.x)
+- Kosmidis I., Schumacher D., Schwendinger F. detectseparation: Detect Separation and Classify Maximum Likelihood Estimates. R package 0.5.0. <https://CRAN.R-project.org/package=detectseparation>
 - NIST Statistical Reference Datasets: <https://www.itl.nist.gov/div898/strd/>

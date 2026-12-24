@@ -12,7 +12,7 @@ These apply to the code in `idt-lab/` (commit `52862fe`). They are recorded, not
 
 ## Data it refuses although an answer exists
 
-6. **A larger than about 1.8·10³⁰⁸.** This can happen with ordinary counts when times start far from zero, because A is the value at t = 0 (set L3-01, times from 1,000,000). Both cores finish, then the final layer refuses. Shifting the time origin avoids it and leaves λ unchanged.
+6. **A larger than about 1.8·10³⁰⁸.** This can happen with ordinary counts when times start far from zero, because A is the value at t = 0 (set L3-01, times from 1,000,000). Both cores finish, then the final layer refuses. Shifting the time origin avoids it and leaves λ unchanged. In E11 this happened with 7 of 12 tables with calendar years and with all 36 tables with day numbers or seconds since 1970.
 7. **Counts around 10³⁰⁸ and more at t = 0:** the second core stops (set L3-03 and two large-data tests).
 8. **An exact exponential (χ² = 0)** gives `ZERO_CHI2` and `NOT_DEMONSTRATED`, exit code 1, although the correct λ is in the report.
 9. **Times with an exponent**, for example `1.4E1`, are rejected as invalid input.

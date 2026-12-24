@@ -1,0 +1,6 @@
+problem	truth_infinite	answer
+all cells have events	FALSE	FALSE
+no events among treated	TRUE	TRUE
+no events among old men	FALSE	FALSE
+the same, with interaction	TRUE	TRUE
+no events in two factors	TRUE	TRUE

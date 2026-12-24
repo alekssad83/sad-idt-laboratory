@@ -1,0 +1,26 @@
+, , package_says = aliased
+
+       wrong
+tol     FALSE TRUE
+  1e-07    94   91
+  1e-06    94   91
+  1e-04    94   91
+
+, , package_says = not aliased
+
+       wrong
+tol     FALSE TRUE
+  1e-07   895    0
+  1e-06   894    1
+  1e-04   779  116
+
+proxy size<1e-7 equals the package's own class in 3240 of 3240 
+1e-07 1e-06 1e-04 
+   94    94    94 
+default  primal    dual 
+  FALSE   FALSE   FALSE 
+default  primal    dual 
+   TRUE    TRUE    TRUE 
+Warning messages:
+1: Coefficient-wise LP calculations failed for: (Intercept) (minimum: solver status 5). The affected coefficient classifications are unresolved. 
+2: Coefficient-wise LP calculations failed for: (Intercept) (minimum: solver status 5). The affected coefficient classifications are unresolved. 

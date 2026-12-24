@@ -1,0 +1,298 @@
+case	default_outcome	default_time_class	default_notes	lp_primal_outcome	lp_primal_time_class	lp_primal_notes	lp_dual_outcome	lp_dual_time_class	lp_dual_notes	glm_lambda	glm_converged	glm_notes	strict_lambda	strict_converged	strict_notes	seconds
+bad-all_zero	TRUE	indeterminate		TRUE	indeterminate		TRUE	indeterminate		1.8676418293495844e-15	TRUE		0	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0280
+bad-empty	ERROR		ERROR: Poisson responses must be finite nonnegative numeric values, with one response per observation	ERROR		ERROR: Poisson responses must be finite nonnegative numeric values, with one response per observation	ERROR		ERROR: Poisson responses must be finite nonnegative numeric values, with one response per observation		ERROR	no observations informative at iteration 1 | glm.fit: algorithm did not converge | ERROR: object 'fit' not found		ERROR	no observations informative at iteration 1 | glm.fit: algorithm did not converge | ERROR: object 'fit' not found	0.0010
+bad-equal_times	FALSE	aliased		FALSE	aliased		FALSE	aliased			TRUE			FALSE	glm.fit: algorithm did not converge	0.0070
+bad-fractional	FALSE	finite		FALSE	finite		FALSE	finite		0.73622682751317536	TRUE	non-integer x = 4.500000	0.73622682751467949	TRUE	non-integer x = 4.500000	0.0050
+bad-infinite	ERROR		ERROR: Poisson responses must be finite nonnegative numeric values, with one response per observation	ERROR		ERROR: Poisson responses must be finite nonnegative numeric values, with one response per observation	ERROR		ERROR: Poisson responses must be finite nonnegative numeric values, with one response per observation		ERROR	ERROR: cannot find valid starting values: please specify some		ERROR	ERROR: cannot find valid starting values: please specify some	0.0020
+bad-missing	FALSE	finite		FALSE	finite		FALSE	finite		0.74113639531775144	TRUE		0.74113639532558762	TRUE		0.0070
+bad-negative	ERROR		ERROR: Poisson responses must be finite nonnegative numeric values, with one response per observation	ERROR		ERROR: Poisson responses must be finite nonnegative numeric values, with one response per observation	ERROR		ERROR: Poisson responses must be finite nonnegative numeric values, with one response per observation		ERROR	ERROR: negative values not allowed for the 'Poisson' family		ERROR	ERROR: negative values not allowed for the 'Poisson' family	0.0000
+bad-one_point	FALSE	aliased		FALSE	aliased		FALSE	aliased			TRUE			TRUE		0.0050
+bad-text	ERROR		ERROR: Poisson responses must be finite nonnegative numeric values, with one response per observation	ERROR		ERROR: Poisson responses must be finite nonnegative numeric values, with one response per observation	ERROR		ERROR: Poisson responses must be finite nonnegative numeric values, with one response per observation		ERROR	ERROR: non-numeric argument to binary operator		ERROR	ERROR: non-numeric argument to binary operator	0.0000
+bigcounts-01	FALSE	finite		FALSE	finite		FALSE	finite		0.17422502939096512	FALSE	glm.fit: algorithm did not converge	0.17422502939096512	FALSE	glm.fit: algorithm did not converge	0.0080
+bigcounts-02	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		40.092774943917043	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	69.535967813545696	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+bigcounts-03	FALSE	finite		FALSE	finite		FALSE	finite		0.32404868463914044	FALSE	glm.fit: algorithm did not converge	0.32404868463914271	FALSE	glm.fit: algorithm did not converge	0.0060
+bigcounts-04	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		40.169911674027681	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	69.142097582903901	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+bigcounts-05	FALSE	finite		FALSE	finite		FALSE	finite		0.73002006307365852	TRUE		0.73002006307365852	TRUE		0.0050
+bigcounts-06	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		33.88393137469226	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	67.12484181469901	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+bigcounts-07	FALSE	finite		FALSE	finite		FALSE	finite		0.10135082131207322	FALSE	glm.fit: algorithm did not converge	0.10135082131207498	FALSE	glm.fit: algorithm did not converge	0.0060
+bigcounts-08	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		31.535851634176826	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	67.778292758033217	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+bigcounts-09	FALSE	finite		FALSE	finite		FALSE	finite		0.30461829733952384	FALSE	glm.fit: algorithm did not converge	0.30461829733952461	FALSE	glm.fit: algorithm did not converge	0.0060
+bigcounts-10	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		28.762851142800024	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	66.693637111950522	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0220
+bigcounts-11	FALSE	finite		FALSE	finite		FALSE	finite		0.28468993751313815	FALSE	glm.fit: algorithm did not converge	0.2846899375131392	FALSE	glm.fit: algorithm did not converge	0.0080
+bigcounts-12	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		29.347449437944292	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	67.453476888110089	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0220
+bigcounts-13	FALSE	finite		FALSE	finite		FALSE	finite		0.79707769727237621	FALSE	glm.fit: algorithm did not converge	0.79707769727237077	FALSE	glm.fit: algorithm did not converge	0.0060
+bigcounts-14	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		40.138404609325185	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	69.091836330133177	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+bigcounts-15	FALSE	finite		FALSE	finite		FALSE	finite		0.64470765811396946	FALSE	glm.fit: algorithm did not converge	0.64470765811396968	FALSE	glm.fit: algorithm did not converge	0.0070
+bigcounts-16	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		30.332812604620987	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	66.473499163809208	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+bigcounts-17	FALSE	finite		FALSE	finite		FALSE	finite		0.61716173064034752	FALSE	glm.fit: algorithm did not converge	0.61716173064034541	FALSE	glm.fit: algorithm did not converge	0.0060
+bigcounts-18	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		28.756184506927681	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	66.805716283321004	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+bigcounts-19	FALSE	finite		FALSE	finite		FALSE	finite		0.67000483758510154	FALSE	glm.fit: algorithm did not converge	0.67000483758510487	FALSE	glm.fit: algorithm did not converge	0.0060
+bigcounts-20	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		28.41442043996733	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	66.96112823136022	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0220
+bigcounts-21	FALSE	finite		FALSE	finite		FALSE	finite		0.24391352889212164	FALSE	glm.fit: algorithm did not converge	0.24391352889212209	FALSE	glm.fit: algorithm did not converge	0.0070
+bigcounts-22	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		32.687013290007286	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	67.8823991040409	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+bigcounts-23	FALSE	finite		FALSE	finite		FALSE	finite		0.30943232468100607	FALSE	glm.fit: algorithm did not converge	0.30943232468100768	FALSE	glm.fit: algorithm did not converge	0.0070
+bigcounts-24	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		30.546272977626945	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	67.464172727408581	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0230
+edge-01	FALSE	finite		FALSE	finite		FALSE	finite		13.591059902755193	TRUE		13.591059902761859	TRUE		0.0060
+edge-02	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		34.054681014952187	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	55.472112472850334	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+edge-03	FALSE	finite		FALSE	finite		FALSE	finite		11.149650212486623	TRUE		11.149650215429583	FALSE	glm.fit: algorithm did not converge	0.0060
+edge-04	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		34.076596248012144	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	55.50895143929948	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+edge-05	FALSE	finite		FALSE	finite		FALSE	finite		12.242099157202789	TRUE	glm.fit: fitted rates numerically 0 occurred	12.242099160094391	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0060
+edge-06	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		30.531637044999574	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	55.162076941084294	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0230
+edge-07	FALSE	finite		FALSE	finite		FALSE	finite		11.639670444392692	TRUE	glm.fit: fitted rates numerically 0 occurred	11.639670444396284	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0060
+edge-08	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		27.667639619146655	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	76.403954705312486	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	0.0220
+edge-09	FALSE	finite		FALSE	finite		FALSE	finite		10.333408311363506	TRUE	glm.fit: fitted rates numerically 0 occurred	10.333408311363502	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	0.0070
+edge-10	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		31.947548438752019	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	55.439813013383791	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+edge-11	FALSE	finite		FALSE	finite		FALSE	finite		10.652914099070466	TRUE	glm.fit: fitted rates numerically 0 occurred	10.65291409907047	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	0.0060
+edge-12	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		30.338742998664607	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	54.623246149698041	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+edge-13	FALSE	finite		FALSE	finite		FALSE	finite		11.033379307422846	TRUE	glm.fit: fitted rates numerically 0 occurred	11.033379307422839	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0070
+edge-14	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		28.154408231939918	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	54.351342916785242	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0230
+edge-15	FALSE	finite		FALSE	finite		FALSE	finite		12.307977697945121	TRUE	glm.fit: fitted rates numerically 0 occurred	12.30797769794545	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0060
+edge-16	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		26.62616799892227	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	53.599596133782462	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0220
+edge-17	FALSE	finite		FALSE	finite		FALSE	finite		13.00330277597328	TRUE	glm.fit: fitted rates numerically 0 occurred	13.003302776008262	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0070
+edge-18	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		26.302097780504532	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	52.95144021323533	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0220
+edge-19	FALSE	finite		FALSE	finite		FALSE	finite		12.602832192169084	TRUE	glm.fit: fitted rates numerically 0 occurred	12.602832192182635	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0060
+edge-20	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		26.414028998054505	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	68.688807131195617	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	0.0220
+edge-21	FALSE	finite		FALSE	finite		FALSE	finite		9.5645414250354115	TRUE	glm.fit: fitted rates numerically 0 occurred	9.5645414250354079	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	0.0070
+edge-22	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		27.561117756964848	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	53.463828190076093	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0230
+edge-23	FALSE	finite		FALSE	finite		FALSE	finite		11.467415415338172	TRUE	glm.fit: fitted rates numerically 0 occurred	11.467415415338417	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0070
+edge-24	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		31.999218736145249	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	55.554203793762966	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+jd_shifted-01	FALSE	finite		FALSE	finite		FALSE	finite		0.32928851733857306	TRUE		0.32928851733857339	FALSE	glm.fit: algorithm did not converge	0.0060
+jd_shifted-02	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		28.058635883442033	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	41.539780294334513	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0220
+jd_shifted-03	FALSE	finite		FALSE	finite		FALSE	finite		0.30664960782841777	TRUE		0.30664960782842043	TRUE		0.0060
+jd_shifted-04	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		25.789788147591359	TRUE	glm.fit: fitted rates numerically 0 occurred	40.367867776792188	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+jd_shifted-05	FALSE	finite		FALSE	finite		FALSE	finite		0.25673686458707234	TRUE		0.2567368645870769	TRUE		0.0060
+jd_shifted-06	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.077692454894869	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	39.837594952612037	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0230
+jd_shifted-07	FALSE	finite		FALSE	finite		FALSE	finite		0.3069480558647697	TRUE		0.30694805586482904	FALSE	glm.fit: algorithm did not converge	0.0060
+jd_shifted-08	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.405012289338167	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	40.261315386880462	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0220
+jd_shifted-09	FALSE	finite		FALSE	finite		FALSE	finite		0.63568064692718562	TRUE		0.63568064692718562	TRUE		0.0050
+jd_shifted-10	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		26.013796637477615	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	41.173719324073758	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0220
+jd_shifted-11	FALSE	finite		FALSE	finite		FALSE	finite		0.14970905582188604	TRUE		0.14970905582188773	FALSE	glm.fit: algorithm did not converge	0.0070
+jd_shifted-12	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.096939079873351	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	39.902479279713241	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0230
+jd_shifted-13	FALSE	finite		FALSE	finite		FALSE	finite		0.76203559476370619	TRUE		0.76203559476370708	FALSE	glm.fit: algorithm did not converge	0.0050
+jd_shifted-14	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.885591397921971	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	40.429832832390218	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+jd_shifted-15	FALSE	finite		FALSE	finite		FALSE	finite		0.13436137752564886	TRUE		0.13436137752565347	TRUE		0.0070
+jd_shifted-16	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.621973914773942	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	40.392877516646152	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0220
+jd_shifted-17	FALSE	finite		FALSE	finite		FALSE	finite		0.12553522254461369	TRUE		0.12553522254463451	TRUE		0.0070
+jd_shifted-18	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		28.138809287442555	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	41.669350770671805	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+jd_shifted-19	FALSE	finite		FALSE	finite		FALSE	finite		0.1298222895423915	TRUE		0.12982228954240407	TRUE		0.0070
+jd_shifted-20	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		27.381409635315677	TRUE	glm.fit: fitted rates numerically 0 occurred	38.093847625432055	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+jd_shifted-21	FALSE	finite		FALSE	finite		FALSE	finite		0.064062491714439909	TRUE		0.064062491714475076	TRUE		0.0060
+jd_shifted-22	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.715260531456032	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	39.902105564109903	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0230
+jd_shifted-23	FALSE	finite		FALSE	finite		FALSE	finite		0.65426929230008724	TRUE		0.65426929230008668	TRUE		0.0060
+jd_shifted-24	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		26.658695051529989	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	38.149855269996998	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+jd-01	FALSE	finite		FALSE	finite		FALSE	finite		0.32928851743076926	TRUE		0.32928851741691917	FALSE	glm.fit: algorithm did not converge	0.0050
+jd-02	FALSE	finite		FALSE	finite		FALSE	finite		2.9285876223976182	FALSE	glm.fit: algorithm did not converge	41.539780317361767	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0080
+jd-03	FALSE	finite		FALSE	finite		FALSE	finite		0.30664960794524426	TRUE		0.30664960786821577	FALSE	glm.fit: algorithm did not converge	0.0090
+jd-04	FALSE	finite		FALSE	finite		FALSE	finite		2.1076087096390821	FALSE	glm.fit: algorithm did not converge	38.548341996063208	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0070
+jd-05	FALSE	finite		FALSE	finite		FALSE	finite		0.25673686458679867	TRUE		0.25673686457727918	FALSE	glm.fit: algorithm did not converge	0.0070
+jd-06	FALSE	finite		FALSE	finite		FALSE	finite		0.032967033165103687	FALSE	glm.fit: algorithm did not converge	39.973851872109535	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0090
+jd-07	FALSE	finite		FALSE	finite		FALSE	finite		0.30694805590415131	TRUE		0.30694805587660606	FALSE	glm.fit: algorithm did not converge	0.0060
+jd-08	FALSE	finite		FALSE	finite		FALSE	finite		0.12683138094784291	FALSE	glm.fit: algorithm did not converge	40.411958067168584	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0070
+jd-09	FALSE	finite		FALSE	finite		FALSE	finite		0.63568064674026004	TRUE		0.63568064699334714	FALSE	glm.fit: algorithm did not converge	0.0060
+jd-10	FALSE	finite		FALSE	finite		FALSE	finite		0.66493068698165358	FALSE	glm.fit: algorithm did not converge	41.438519001637999	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0070
+jd-11	FALSE	finite		FALSE	finite		FALSE	finite		0.14970905582393845	TRUE		0.14970905582928085	FALSE	glm.fit: algorithm did not converge	0.0070
+jd-12	FALSE	finite		FALSE	finite		FALSE	finite		0.03296703316842102	FALSE	glm.fit: algorithm did not converge	39.90247927457051	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0080
+jd-13	FALSE	finite		FALSE	finite		FALSE	finite		0.76203559488404704	TRUE		0.76203559492946493	FALSE	glm.fit: algorithm did not converge	0.0060
+jd-14	FALSE	finite		FALSE	finite		FALSE	finite		0.17568518966881019	FALSE	glm.fit: algorithm did not converge	40.429832831295343	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0070
+jd-15	FALSE	finite		FALSE	finite		FALSE	finite		0.13436137752402327	TRUE		0.13436137752721547	TRUE		0.0060
+jd-16	FALSE	finite		FALSE	finite		FALSE	finite		0.14829306746712578	FALSE	glm.fit: algorithm did not converge	40.392877499536901	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0070
+jd-17	FALSE	finite		FALSE	finite		FALSE	finite		0.12553522255634106	TRUE		0.12553522254523561	FALSE	glm.fit: algorithm did not converge	0.0060
+jd-18	FALSE	finite		FALSE	finite		FALSE	finite		2.9285876226458982	FALSE	glm.fit: algorithm did not converge	42.147069050803736	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0070
+jd-19	FALSE	finite		FALSE	finite		FALSE	finite		0.12982228955161507	TRUE		0.12982228952689021	FALSE	glm.fit: algorithm did not converge	0.0060
+jd-20	FALSE	finite		FALSE	finite		FALSE	finite		2.9285876266837794	FALSE	glm.fit: algorithm did not converge	39.963522054121988	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0060
+jd-21	FALSE	finite		FALSE	finite		FALSE	finite		0.064062491728767532	TRUE		0.064062491713063607	FALSE	glm.fit: algorithm did not converge	0.0050
+jd-22	FALSE	finite		FALSE	finite		FALSE	finite		0.17568518986817749	FALSE	glm.fit: algorithm did not converge	39.902105582340191	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0060
+jd-23	FALSE	finite		FALSE	finite		FALSE	finite		0.65426929228402864	TRUE		0.65426929230990383	FALSE	glm.fit: algorithm did not converge	0.0070
+jd-24	FALSE	finite		FALSE	finite		FALSE	finite		1.6551512412023639	FALSE	glm.fit: algorithm did not converge	41.880356509879817	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0080
+microstep-01	FALSE	finite		FALSE	finite		FALSE	finite		60762.865011482972	TRUE		60762.865011484777	FALSE	glm.fit: algorithm did not converge	0.0060
+microstep-02	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		27972968.509858537	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	110026552.43314648	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	0.0210
+microstep-03	FALSE	finite		FALSE	finite		FALSE	finite		473305.2186840311	TRUE		473305.21868404176	FALSE	glm.fit: algorithm did not converge	0.0070
+microstep-04	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		28335816.999897093	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	41986925.669009387	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+microstep-05	FALSE	finite		FALSE	finite		FALSE	finite		85229.27596496552	TRUE		85229.27596496683	TRUE		0.0050
+microstep-06	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		25402991.631336231	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	40337168.043988302	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0250
+microstep-07	FALSE	finite		FALSE	finite		FALSE	finite		125918.43993967805	TRUE		125918.43993967617	TRUE		0.0060
+microstep-08	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		23664977.966651011	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	38943682.921498589	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0230
+microstep-09	FALSE	finite		FALSE	finite		FALSE	finite		163583.28459505737	TRUE		163583.28459524081	TRUE		0.0060
+microstep-10	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24693240.253566638	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	38405256.993540809	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+microstep-11	FALSE	finite		FALSE	finite		FALSE	finite		185424.737858746	TRUE		185424.737858746	TRUE		0.0070
+microstep-12	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24688863.050450556	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	37511666.04929959	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0190
+microstep-13	FALSE	finite		FALSE	finite		FALSE	finite		586501.34038409998	TRUE		586501.34038912843	FALSE	glm.fit: algorithm did not converge	0.0060
+microstep-14	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		25516259.66933265	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	40655311.882364206	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0190
+microstep-15	FALSE	finite		FALSE	finite		FALSE	finite		285233.99108537671	TRUE		285233.9910854004	TRUE		0.0060
+microstep-16	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24473774.095321499	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	39750015.939220987	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0190
+microstep-17	FALSE	finite		FALSE	finite		FALSE	finite		398130.62578930636	TRUE		398130.62578930752	TRUE		0.0070
+microstep-18	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24591358.776923597	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	39348220.865410939	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+microstep-19	FALSE	finite		FALSE	finite		FALSE	finite		432094.87253922608	TRUE		432094.8725392255	TRUE		0.0060
+microstep-20	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		26392979.530754384	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	40884558.539571747	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0190
+microstep-21	FALSE	finite		FALSE	finite		FALSE	finite		659290.30775111262	TRUE		659290.30775111215	FALSE	glm.fit: algorithm did not converge	0.0060
+microstep-22	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		27754028.712100565	TRUE	glm.fit: fitted rates numerically 0 occurred	41046830.386353441	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+microstep-23	FALSE	finite		FALSE	finite		FALSE	finite		122169.84357469308	TRUE		122169.84357470053	TRUE		0.0060
+microstep-24	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		26078693.101142213	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	39840819.328461118	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+mjd_shifted-01	FALSE	finite		FALSE	finite		FALSE	finite		0.72026771165896186	TRUE		0.72026771165913361	FALSE	glm.fit: algorithm did not converge	0.0060
+mjd_shifted-02	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		27.776738027706887	TRUE	glm.fit: fitted rates numerically 0 occurred	39.353941752203333	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+mjd_shifted-03	FALSE	finite		FALSE	finite		FALSE	finite		0.58416683576597805	TRUE		0.58416683576634809	FALSE	glm.fit: algorithm did not converge	0.0060
+mjd_shifted-04	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		28.11070410673743	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	41.623945799959174	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+mjd_shifted-05	FALSE	finite		FALSE	finite		FALSE	finite		0.39269819675734707	TRUE		0.39269819675761697	FALSE	glm.fit: algorithm did not converge	0.0050
+mjd_shifted-06	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		23.736876818591288	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	39.176108446022489	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+mjd_shifted-07	FALSE	finite		FALSE	finite		FALSE	finite		0.46202829515475602	TRUE		0.46202829515475508	TRUE		0.0070
+mjd_shifted-08	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		23.878602760884572	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	51.433925430249026	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+mjd_shifted-09	FALSE	finite		FALSE	finite		FALSE	finite		0.30251642322981409	TRUE		0.30251642322983663	TRUE		0.0070
+mjd_shifted-10	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		25.560627721530373	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	40.7818358792968	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+mjd_shifted-11	FALSE	finite		FALSE	finite		FALSE	finite		0.39681728204773392	TRUE		0.39681728204773453	FALSE	glm.fit: algorithm did not converge	0.0060
+mjd_shifted-12	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		27.249295009493704	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	41.69895750901042	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0190
+mjd_shifted-13	FALSE	finite		FALSE	finite		FALSE	finite		0.47076576553962285	TRUE		0.47076576553971333	TRUE		0.0060
+mjd_shifted-14	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		23.843439928559999	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	37.886608603673054	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+mjd_shifted-15	FALSE	finite		FALSE	finite		FALSE	finite		0.075159440370390157	TRUE		0.075159440370389768	TRUE		0.0070
+mjd_shifted-16	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.295512913750844	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	39.202919277081669	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0190
+mjd_shifted-17	FALSE	finite		FALSE	finite		FALSE	finite		0.7178467185594507	TRUE		0.71784671856721993	TRUE		0.0050
+mjd_shifted-18	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		23.988299104197935	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	38.702543245362421	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0220
+mjd_shifted-19	FALSE	finite		FALSE	finite		FALSE	finite		0.31411382400067195	TRUE		0.31411382400067267	TRUE		0.0060
+mjd_shifted-20	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		25.957567414404558	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	40.748629734115745	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+mjd_shifted-21	FALSE	finite		FALSE	finite		FALSE	finite		0.16905464925733582	TRUE		0.16905464925590583	TRUE		0.0060
+mjd_shifted-22	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		25.564658961654803	TRUE	glm.fit: fitted rates numerically 0 occurred	37.672567915809736	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0190
+mjd_shifted-23	FALSE	finite		FALSE	finite		FALSE	finite		0.70174817352219776	TRUE		0.70174817352219654	FALSE	glm.fit: algorithm did not converge	0.0050
+mjd_shifted-24	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		25.497916730624759	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	40.603314434494322	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0220
+mjd-01	FALSE	finite		FALSE	finite		FALSE	finite		0.72026771165663495	TRUE		0.72026771166462966	FALSE	glm.fit: algorithm did not converge	0.0050
+mjd-02	FALSE	finite		FALSE	finite		FALSE	finite		27.776738027817835	TRUE	glm.fit: fitted rates numerically 0 occurred	41.0835807699711	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0060
+mjd-03	FALSE	finite		FALSE	finite		FALSE	finite		0.58416683576618567	TRUE		0.58416683576575845	FALSE	glm.fit: algorithm did not converge	0.0060
+mjd-04	FALSE	finite		FALSE	finite		FALSE	finite		28.110704106617952	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	41.623945800499314	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0070
+mjd-05	FALSE	finite		FALSE	finite		FALSE	finite		0.39269819675577722	TRUE		0.39269819675578221	FALSE	glm.fit: algorithm did not converge	0.0070
+mjd-06	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		23.736876817347127	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	39.047592162027257	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0220
+mjd-07	FALSE	finite		FALSE	finite		FALSE	finite		0.4620282951545801	TRUE		0.46202829515429317	TRUE		0.0060
+mjd-08	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		23.878602761093983	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	39.520242017037809	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+mjd-09	FALSE	finite		FALSE	finite		FALSE	finite		0.30251642322954786	TRUE		0.30251642322885502	FALSE	glm.fit: algorithm did not converge	0.0050
+mjd-10	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		25.560627721374086	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	41.015099483465136	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+mjd-11	FALSE	finite		FALSE	finite		FALSE	finite		0.39681728205023992	TRUE		0.39681728204860522	FALSE	glm.fit: algorithm did not converge	0.0050
+mjd-12	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		27.249295009369938	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	41.69895750874862	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+mjd-13	FALSE	finite		FALSE	finite		FALSE	finite		0.47076576554282246	TRUE		0.47076576554264266	TRUE		0.0060
+mjd-14	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		23.843439929361018	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	37.182968331328127	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+mjd-15	FALSE	finite		FALSE	finite		FALSE	finite		0.075159440370145505	TRUE		0.075159440370525868	FALSE	glm.fit: algorithm did not converge	0.0060
+mjd-16	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.295512913962831	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	39.366749472676183	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+mjd-17	FALSE	finite		FALSE	finite		FALSE	finite		0.71784671855935034	TRUE		0.71784671856954596	FALSE	glm.fit: algorithm did not converge	0.0060
+mjd-18	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		23.988299103874201	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	40.284307279742606	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0230
+mjd-19	FALSE	finite		FALSE	finite		FALSE	finite		0.31411382400032689	TRUE		0.31411382399954135	FALSE	glm.fit: algorithm did not converge	0.0060
+mjd-20	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		25.9575674137457	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	40.748629734119611	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+mjd-21	FALSE	finite		FALSE	finite		FALSE	finite		0.16905464925685826	TRUE		0.16905464925537825	FALSE	glm.fit: algorithm did not converge	0.0060
+mjd-22	FALSE	finite		FALSE	finite		FALSE	finite		25.564658961872809	TRUE	glm.fit: fitted rates numerically 0 occurred	38.215719385093799	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0060
+mjd-23	FALSE	finite		FALSE	finite		FALSE	finite		0.70174817352395258	TRUE		0.70174817352064423	TRUE		0.0050
+mjd-24	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		25.497916731697018	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	40.361665903623205	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+small-01	FALSE	finite		FALSE	finite		FALSE	finite		0.65589579606417425	TRUE		0.6558957960642684	TRUE		0.0050
+small-02	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		25.731178034248344	TRUE	glm.fit: fitted rates numerically 0 occurred	38.461474632359128	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+small-03	FALSE	finite		FALSE	finite		FALSE	finite		0.49272121125578794	TRUE		0.49272121125591517	FALSE	glm.fit: algorithm did not converge	0.0060
+small-04	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		28.248808223280324	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	41.846839965188487	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+small-05	FALSE	finite		FALSE	finite		FALSE	finite		0.75079574671937954	TRUE		0.75079574671938032	TRUE		0.0060
+small-06	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.937443998241999	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	38.254988828584146	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+small-07	FALSE	finite		FALSE	finite		FALSE	finite		0.31626964548180425	TRUE		0.31626964548527586	TRUE		0.0050
+small-08	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.265492691709284	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	59.216625208804693	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	0.0220
+small-09	FALSE	finite		FALSE	finite		FALSE	finite		0.64204912734450237	TRUE		0.64204912734675235	FALSE	glm.fit: algorithm did not converge	0.0060
+small-10	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		23.61545101747193	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	37.14494662936503	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+small-11	FALSE	finite		FALSE	finite		FALSE	finite		0.094846729625525997	TRUE		0.094846729625527149	FALSE	glm.fit: algorithm did not converge	0.0060
+small-12	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		25.205136693490211	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	40.925788431137633	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0190
+small-13	FALSE	finite		FALSE	finite		FALSE	finite		0.16985856451533979	TRUE		0.16985856451578368	TRUE		0.0060
+small-14	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.511294823593367	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	52.029235038342605	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+small-15	FALSE	finite		FALSE	finite		FALSE	finite		0.54803660976387369	TRUE		0.54803660976387403	TRUE		0.0050
+small-16	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		28.118814366617961	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	41.637050222291215	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0190
+small-17	FALSE	finite		FALSE	finite		FALSE	finite		0.39142088494420346	TRUE		0.39142088494867389	TRUE		0.0060
+small-18	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.607925983805348	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	40.346799668670045	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0230
+small-19	FALSE	finite		FALSE	finite		FALSE	finite		0.39401583161136777	TRUE		0.3940158316119704	TRUE		0.0060
+small-20	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		23.25417639604693	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	37.70886799975559	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0220
+small-21	FALSE	finite		FALSE	finite		FALSE	finite		0.49906565936789693	TRUE		0.49906565936789632	FALSE	glm.fit: algorithm did not converge	0.0050
+small-22	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		27.272195804705579	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	94.492575075606382	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	0.0200
+small-23	FALSE	finite		FALSE	finite		FALSE	finite		0.085966918949843069	TRUE		0.085966918949843624	TRUE		0.0060
+small-24	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		25.036958444995292	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	40.015294060805452	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+unix_shifted-01	FALSE	finite		FALSE	finite		FALSE	finite		0.81733085181203979	TRUE		0.81733085181203979	TRUE		0.0060
+unix_shifted-02	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		28.133188443819641	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	41.660271670517247	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+unix_shifted-03	FALSE	finite		FALSE	finite		FALSE	finite		0.047219566017216753	TRUE		0.04721956601721667	TRUE		0.0050
+unix_shifted-04	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		28.278245124264707	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	41.89426808897074	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0190
+unix_shifted-05	FALSE	finite		FALSE	finite		FALSE	finite		0.71150453363499178	TRUE		0.71150453363499266	TRUE		0.0060
+unix_shifted-06	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		26.992318578073203	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	41.177039505698382	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+unix_shifted-07	FALSE	finite		FALSE	finite		FALSE	finite		0.27429747505210045	TRUE		0.27429747505210045	TRUE		0.0060
+unix_shifted-08	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		26.416888098006709	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	40.940478280565159	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0190
+unix_shifted-09	FALSE	finite		FALSE	finite		FALSE	finite		0.37423433385740351	TRUE		0.37423433386400895	TRUE		0.0060
+unix_shifted-10	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		28.137410786066972	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	41.667091909708091	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+unix_shifted-11	FALSE	finite		FALSE	finite		FALSE	finite		0.21010092746289519	TRUE		0.21010092746289519	TRUE		0.0070
+unix_shifted-12	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		26.483541709933704	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	41.097052456603549	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+unix_shifted-13	FALSE	finite		FALSE	finite		FALSE	finite		0.06514163109919073	TRUE		0.065141631099191577	TRUE		0.0070
+unix_shifted-14	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.18520642363405	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	40.204910545691533	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+unix_shifted-15	FALSE	finite		FALSE	finite		FALSE	finite		0.53971531090648195	TRUE		0.53971531090648317	TRUE		0.0070
+unix_shifted-16	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.844636873196198	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	39.467107146479272	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+unix_shifted-17	FALSE	finite		FALSE	finite		FALSE	finite		0.29896125579655342	TRUE		0.29896125579656113	FALSE	glm.fit: algorithm did not converge	0.0050
+unix_shifted-18	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.493613246433842	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	39.249197570456346	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+unix_shifted-19	FALSE	finite		FALSE	finite		FALSE	finite		0.095064357724037193	TRUE		0.095064357724081949	TRUE		0.0050
+unix_shifted-20	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		28.318536880242579	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	41.959129440457126	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+unix_shifted-21	FALSE	finite		FALSE	finite		FALSE	finite		0.37365360386677193	TRUE		0.37365360386678192	TRUE		0.0060
+unix_shifted-22	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.178262127780869	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	36.411636405548187	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+unix_shifted-23	FALSE	finite		FALSE	finite		FALSE	finite		0.10818099058776416	TRUE		0.10818099058776429	FALSE	glm.fit: algorithm did not converge	0.0060
+unix_shifted-24	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		23.413789683945744	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	38.043852056520429	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+unix-01	FALSE	aliased		FALSE	aliased		FALSE	aliased		0.81733079132468811	TRUE		0.81733074873976863	TRUE		0.0070
+unix-02	FALSE	aliased		FALSE	aliased		FALSE	aliased		4.7993195886302225	FALSE	glm.fit: algorithm did not converge	7.7735716244007005	FALSE	glm.fit: algorithm did not converge	0.0060
+unix-03	FALSE	aliased		FALSE	aliased		FALSE	aliased		0.04721955764537742	TRUE		0.047219568369045513	TRUE		0.0050
+unix-04	FALSE	aliased		FALSE	aliased		FALSE	aliased		4.7993233132023274	FALSE	glm.fit: algorithm did not converge	7.7735698119478691	FALSE	glm.fit: algorithm did not converge	0.0050
+unix-05	FALSE	aliased		FALSE	aliased		FALSE	aliased		0.71150467464421285	FALSE	glm.fit: algorithm did not converge	0.71150458982903519	FALSE	glm.fit: algorithm did not converge	0.0060
+unix-06	FALSE	aliased		FALSE	aliased		FALSE	aliased		2.3913343660928033	FALSE	glm.fit: algorithm did not converge	2.3892483706792089	FALSE	glm.fit: algorithm did not converge	0.0060
+unix-07	FALSE	aliased		FALSE	aliased		FALSE	aliased		0.27429748014487942	TRUE		0.2742974630723532	FALSE	glm.fit: algorithm did not converge	0.0060
+unix-08	FALSE	aliased		FALSE	aliased		FALSE	aliased		1.3404581654733945	FALSE	glm.fit: algorithm did not converge		FALSE	glm.fit: algorithm did not converge	0.0050
+unix-09	FALSE	aliased		FALSE	aliased		FALSE	aliased		0.37423433920563304	FALSE	glm.fit: algorithm did not converge	0.37423432286741637	FALSE	glm.fit: algorithm did not converge	0.0060
+unix-10	FALSE	aliased		FALSE	aliased		FALSE	aliased		4.799324652731781	FALSE	glm.fit: algorithm did not converge	7.7735705295777882	FALSE	glm.fit: algorithm did not converge	0.0060
+unix-11	FALSE	aliased		FALSE	aliased		FALSE	aliased		0.21010091557632393	TRUE		0.2101009322609568	FALSE	glm.fit: algorithm did not converge	0.0060
+unix-12	FALSE	aliased		FALSE	aliased		FALSE	aliased		1.3404585614993929	FALSE	glm.fit: algorithm did not converge		FALSE	glm.fit: algorithm did not converge	0.0070
+unix-13	FALSE	aliased		FALSE	aliased		FALSE	aliased		0.065141630549042109	FALSE	glm.fit: algorithm did not converge	0.065141630546329002	FALSE	glm.fit: algorithm did not converge	0.0070
+unix-14	FALSE	aliased		FALSE	aliased		FALSE	aliased			FALSE	glm.fit: algorithm did not converge	23.473382565060135	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	0.0070
+unix-15	FALSE	aliased		FALSE	aliased		FALSE	aliased		0.53971527391963103	TRUE		0.53971525604318327	FALSE	glm.fit: algorithm did not converge	0.0070
+unix-16	FALSE	aliased		FALSE	aliased		FALSE	aliased		0.066797476467557265	FALSE	glm.fit: algorithm did not converge	27.482427293971924	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	0.0070
+unix-17	FALSE	aliased		FALSE	aliased		FALSE	aliased		0.29896127141365297	FALSE	glm.fit: algorithm did not converge	0.29896129554891104	FALSE	glm.fit: algorithm did not converge	0.0070
+unix-18	FALSE	aliased		FALSE	aliased		FALSE	aliased		0.054684076745255272	FALSE	glm.fit: algorithm did not converge	39.066121420269504	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0070
+unix-19	FALSE	aliased		FALSE	aliased		FALSE	aliased		0.095064349248955335	FALSE	glm.fit: algorithm did not converge	0.095064356696159411	FALSE	glm.fit: algorithm did not converge	0.0060
+unix-20	FALSE	aliased		FALSE	aliased		FALSE	aliased		4.7993265353927104	FALSE	glm.fit: algorithm did not converge	7.773568655176696	FALSE	glm.fit: algorithm did not converge	0.0060
+unix-21	FALSE	aliased		FALSE	aliased		FALSE	aliased		0.37365360625420369	TRUE		0.37365359146663163	FALSE	glm.fit: algorithm did not converge	0.0060
+unix-22	FALSE	aliased		FALSE	aliased		FALSE	aliased		0.066797343013123275	FALSE	glm.fit: algorithm did not converge	37.347384324389935	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0070
+unix-23	FALSE	aliased		FALSE	aliased		FALSE	aliased		0.10818099303550013	FALSE	glm.fit: algorithm did not converge	0.10818098642967661	FALSE	glm.fit: algorithm did not converge	0.0070
+unix-24	FALSE	aliased		FALSE	aliased		FALSE	aliased		8.2737447959296979	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	38.043842169189801	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0080
+year_shifted-01	FALSE	finite		FALSE	finite		FALSE	finite		0.088460565911584271	TRUE		0.088460565912277148	TRUE		0.0050
+year_shifted-02	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		27.760636034329487	TRUE	glm.fit: fitted rates numerically 0 occurred	41.057522476323349	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+year_shifted-03	FALSE	finite		FALSE	finite		FALSE	finite		0.70209102122832034	TRUE		0.70209102122832223	TRUE		0.0060
+year_shifted-04	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		25.268287532672609	TRUE	glm.fit: fitted rates numerically 0 occurred	37.783437645913182	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0190
+year_shifted-05	FALSE	finite		FALSE	finite		FALSE	finite		0.15677412613994557	TRUE		0.15677412614036823	TRUE		0.0080
+year_shifted-06	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.683016764069727	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	39.619322465220648	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+year_shifted-07	FALSE	finite		FALSE	finite		FALSE	finite		0.16615305540378389	TRUE		0.16615305540378333	TRUE		0.0060
+year_shifted-08	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.202649783340089	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	39.594125002670495	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+year_shifted-09	FALSE	finite		FALSE	finite		FALSE	finite		0.50190870192456849	TRUE		0.50190870192465464	FALSE	glm.fit: algorithm did not converge	0.0060
+year_shifted-10	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.35644059452996	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	59.522255892668532	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	0.0200
+year_shifted-11	FALSE	finite		FALSE	finite		FALSE	finite		0.40867772297956734	TRUE		0.40867772297956706	TRUE		0.0060
+year_shifted-12	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.757568723683065	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	40.031060225217111	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0190
+year_shifted-13	FALSE	finite		FALSE	finite		FALSE	finite		0.69616935176975403	TRUE		0.69616935176975403	TRUE		0.0070
+year_shifted-14	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		26.218567387735028	TRUE	glm.fit: fitted rates numerically 0 occurred	38.909532766986736	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0190
+year_shifted-15	FALSE	finite		FALSE	finite		FALSE	finite		0.24103396733937962	TRUE		0.24103396733942686	TRUE		0.0070
+year_shifted-16	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		25.443711328404639	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	40.681601768864567	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0190
+year_shifted-17	FALSE	finite		FALSE	finite		FALSE	finite		0.53590523666967393	TRUE		0.53590523667247814	TRUE		0.0060
+year_shifted-18	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		25.064281138100359	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	39.196397245687116	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+year_shifted-19	FALSE	finite		FALSE	finite		FALSE	finite		0.16952920708824656	TRUE		0.16952920709138536	TRUE		0.0070
+year_shifted-20	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		25.036958444995292	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	40.015294060805452	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+year_shifted-21	FALSE	finite		FALSE	finite		FALSE	finite		0.78252696883815731	TRUE		0.78252696883815509	TRUE		0.0060
+year_shifted-22	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		27.195151628353333	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	41.588534305662705	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+year_shifted-23	FALSE	finite		FALSE	finite		FALSE	finite		0.74680511345672662	TRUE		0.74680511345672729	TRUE		0.0060
+year_shifted-24	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.326789178873646	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	38.60106134767711	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+year-01	FALSE	finite		FALSE	finite		FALSE	finite		0.088460565911608863	TRUE		0.088460565912281144	TRUE		0.0060
+year-02	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		27.760636034371277	TRUE	glm.fit: fitted rates numerically 0 occurred	41.057522476339123	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+year-03	FALSE	finite		FALSE	finite		FALSE	finite		0.70209102122845723	TRUE		0.70209102122806788	FALSE	glm.fit: algorithm did not converge	0.0060
+year-04	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		25.268287532716098	TRUE	glm.fit: fitted rates numerically 0 occurred	37.783437645951473	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+year-05	FALSE	finite		FALSE	finite		FALSE	finite		0.1567741261399429	TRUE		0.15677412614036149	TRUE		0.0060
+year-06	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.683016764125597	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	39.619322465226674	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+year-07	FALSE	finite		FALSE	finite		FALSE	finite		0.16615305540379247	TRUE		0.16615305540376349	TRUE		0.0060
+year-08	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.202649783345095	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	39.594125002672207	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0220
+year-09	FALSE	finite		FALSE	finite		FALSE	finite		0.50190870192466219	TRUE		0.50190870192459258	FALSE	glm.fit: algorithm did not converge	0.0060
+year-10	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.356440594570927	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	40.247813472620514	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0220
+year-11	FALSE	finite		FALSE	finite		FALSE	finite		0.40867772297958554	TRUE		0.40867772297949162	TRUE		0.0060
+year-12	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.757568723674897	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	40.031060225228849	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0240
+year-13	FALSE	finite		FALSE	finite		FALSE	finite		0.69616935176971118	TRUE		0.69616935176966832	FALSE	glm.fit: algorithm did not converge	0.0050
+year-14	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		26.218567387731326	TRUE	glm.fit: fitted rates numerically 0 occurred	38.909532766997266	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0220
+year-15	FALSE	finite		FALSE	finite		FALSE	finite		0.24103396733938451	TRUE		0.24103396733944926	TRUE		0.0050
+year-16	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		25.443711328413592	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	40.450729046584129	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0210
+year-17	FALSE	finite		FALSE	finite		FALSE	finite		0.53590523666962464	TRUE		0.53590523667247725	FALSE	glm.fit: algorithm did not converge	0.0050
+year-18	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		25.064281138091033	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	39.196397245689639	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+year-19	FALSE	finite		FALSE	finite		FALSE	finite		0.1695292070882557	TRUE		0.16952920709138333	TRUE		0.0060
+year-20	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		25.036958444984116	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	40.015294060801502	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0220
+year-21	FALSE	finite		FALSE	finite		FALSE	finite		0.78252696883806305	TRUE		0.78252696883814177	TRUE		0.0060
+year-22	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		27.195151628368407	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	41.588534305643172	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0200
+year-23	FALSE	finite		FALSE	finite		FALSE	finite		0.74680511345667877	TRUE		0.74680511345699307	TRUE		0.0060
+year-24	TRUE	negative infinity		TRUE	negative infinity		TRUE	negative infinity		24.326789178879046	FALSE	glm.fit: algorithm did not converge | glm.fit: fitted rates numerically 0 occurred	38.601061347680385	TRUE	glm.fit: fitted rates numerically 0 occurred	0.0220

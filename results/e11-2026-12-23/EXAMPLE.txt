@@ -1,0 +1,17 @@
+poisson start 0 : TRUE 0,-Inf 
+poisson start 2000 : TRUE Inf,-Inf 
+poisson start 60000 : TRUE Inf,-Inf 
+poisson start 1e+05 : FALSE 0,0 
+poisson start 1e+06 : FALSE 0,0 
+poisson start 2460000 : FALSE 0,0 
+poisson start 1.76e+09 : FALSE 0,NA 
+binomial start 0 : TRUE -Inf,Inf 
+binomial start 2000 : TRUE -Inf,Inf 
+binomial start 60000 : TRUE -Inf,Inf 
+binomial start 1e+05 : FALSE 0,0 
+binomial start 1e+06 : FALSE 0,0 
+binomial start 2460000 : FALSE 0,0 
+binomial start 1.76e+09 : FALSE 0,NA 
+JD, tolerance 1e-04 FALSE 
+JD, tolerance 1e-06 TRUE 
+JD, tolerance 1e-08 TRUE 

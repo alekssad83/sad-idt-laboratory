@@ -1,0 +1,38 @@
+name: e13-proposals
+# Protocol: comparison/e13/PROTOCOL_E13.md
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  proposals:
+    name: E13 tolerance and warning
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - name: Files match the list
+        run: sha256sum --quiet -c MANIFEST_SHA256.txt
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.6.2"
+          use-public-rspm: true
+      - name: Install detectseparation 0.5.0 from CRAN
+        run: Rscript -e 'install.packages("remotes"); remotes::install_version("detectseparation", version = "0.5.0", upgrade = "never"); stopifnot(packageVersion("detectseparation") == "0.5.0")'
+      - name: Run
+        run: |
+          set -o pipefail
+          Rscript comparison/e13/proposals.R 2 E13_TABLES.tsv | tee E13_RESULTS.txt
+      - name: Check the truth and the rank check separately
+        run: |
+          set -o pipefail
+          Rscript comparison/e13/base_tables.R 2 E13_BASE_TABLES.tsv
+          python3 comparison/e13/check_truth.py E13_BASE_TABLES.tsv E13_TABLES.tsv | tee E13_CHECK_TRUTH.txt
+          Rscript comparison/e13/rank_check.R 2 2>&1 | tee E13_RANK_CHECK.txt
+      - uses: actions/upload-artifact@v7
+        if: ${{ always() }}
+        with:
+          name: e13-results
+          path: E13_*
