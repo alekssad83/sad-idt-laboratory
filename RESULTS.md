@@ -53,6 +53,8 @@ Nine unusable inputs: negative count, fractional count, missing value, infinity,
 | iminuit | 9 | 5 |
 | SciPy `minimize` | 9 | 2 in the first run, 4 in the repeat |
 
+**Corrected on 26 December 2026.** The input with two points does not belong with the other eight. It has a finite answer, λ = ln(540000/248400)/14 = 0.0555, and all four programs found it. Only χ²/(n−2) does not exist, which is why Laboratory requires three points. Without this input the table reads: Laboratory 0 and 0, statsmodels 3 and 2, R 4 and 3, iminuit 8 and 4, SciPy 8 and 2 (4 in the repeat).
+
 SciPy's success flag changed between two machines with the same version. It was also false for 5 of 6 ordinary sets in the first run, so it does not separate good data from bad.
 
 The seven other cases are **not** errors of the other programs. Growth and constant counts have valid answers in their models; Laboratory declares them outside the decay domain. A time written `1.4E1` is read correctly by the others and refused by Laboratory. An exact exponential is legitimate data for which Laboratory does not give a `PASS`. Three controls (unordered, repeated and negative times) were handled correctly by all.
@@ -152,13 +154,13 @@ Protocol: [`comparison/e7/PROTOCOL_E7.txt`](comparison/e7/PROTOCOL_E7.txt). Six 
 
 Protocol: [`comparison/e8/PROTOCOL_E8.md`](comparison/e8/PROTOCOL_E8.md). Output: `results/e8-2026-12-23/`. Data: raw files of two student experiments with cosmic-ray muons, [2022](https://github.com/p-mucha/Muon-Lifetime-Experiment) and [2026](https://github.com/BoogyWinterfell/muon-lifetime-lab). They have no licence, so only our counts per time interval are included. The first attempt ended without running any step, because GitHub had no Mac available; the run was repeated on the same commit.
 
-**A. Prediction.** λ from 2022 predicts the shares of the 2026 decays; the prediction was uploaded two seconds before the 2026 data were fetched.
+**A. Prediction.** λ from 2022 predicts the shares of the 2026 decays; the prediction was stored two seconds before the step that fetched the 2026 data began, and its upload ended just before that step.
 
 | | Main window 2.6-8.6 µs | Wider window 1.0-8.0 µs |
 |---|---|---|
 | Decays 2022 / 2026 | 513 / 1519 | 1173 / 3161 |
 | Intervals inside the predicted 95 % band | **11 of 12** | **10 of 14** |
-| Test of all intervals together (made afterwards) | p = 0.12 | p = 0.002 |
+| Test of all intervals together (made afterwards, `comparison/e8/joint_test.py`) | p = 0.12 | p = 0.002 |
 | Lifetime 2022, Laboratory | 2.63 ± 0.20 µs | 2.10 ± 0.08 µs |
 | Lifetime 2026, Laboratory | 2.49 ± 0.11 µs | 2.33 ± 0.06 µs |
 | Lifetime 2026 with a background constant, separate fit | 2.27 ± 0.10 µs | 2.20 ± 0.06 µs |
@@ -167,7 +169,7 @@ Protocol: [`comparison/e8/PROTOCOL_E8.md`](comparison/e8/PROTOCOL_E8.md). Output
 - Without a background term the 2026 lifetime comes out too long; the accepted value for the free muon is 2.197 µs. For real decay data a background term matters more than extra digits, and Laboratory does not have one.
 - This is a demonstration with known physics, not a discovery.
 
-**B. Limit.** When all events lie at the first time, no λ exists, but small values can be excluded. The method is the standard exact one (Clopper and Pearson 1934).
+**B. Limit.** When all events lie at the first time, no λ exists, but small values can be excluded. The limits below are calculations from four counts and ignore follow-up time; they are not medical results. The method is the standard exact one (Clopper and Pearson 1934).
 
 | Data | Lower end of the 95 % interval for 1 − exp(−λ) | Published, with follow-up time |
 |---|---|---|
@@ -187,7 +189,9 @@ In simulations the limit was wrong in at most 0.07 % of 20000 series per plan, a
 
 All 27 errors are tables without an estimate and with a distant zero of time: 12 of 12 with Julian Days, 12 of 12 with seconds since 1970, 3 of 12 with Modified Julian Dates. The cause was predicted from the source code: the package divides a column by its largest entry and compares the remaining margins with 1e-4. After subtracting the first time the package was right for all tables. For Laboratory's answer after a refusal the add-on `tools/explain_refusal.py` was used; the program itself prints only a general error.
 
-The number λ, tables with an estimate, fewest / median correct digits:
+The author of the package described the cause more precisely: not the distant zero itself, but a tiny spread relative to an enormous mean.
+
+The number λ, tables with an estimate, fewest / median correct digits (the reference was stored with 50 digits; `DIGITS_RECALCULATED.txt` repeats the table with 100, and the rows shown here stay the same):
 
 | Times | `glm`, default | `glm`, strict | Laboratory |
 |---|---|---|---|
@@ -199,7 +203,7 @@ The number λ, tables with an estimate, fewest / median correct digits:
 
 **Against Laboratory:** with raw dates `glm` gives a usable number and Laboratory mostly none. Shifting the times repairs this too (48 of 48 with at least 47 digits). The package was right in five problems with several factors, which Laboratory cannot treat, and took 0.007 s per table instead of 2.0 s. `glm` warned in all 27 cases, although it reported convergence in two of them.
 
-The finding was reported to the authors of the package in [issue 30](https://github.com/ikosmidis/detectseparation/issues/30) before it was published here.
+The finding was reported to the authors of the package in [issue 30](https://github.com/ikosmidis/detectseparation/issues/30) before it was published here. On 25 December 2026 the author added warnings to the development version.
 
 ## E13. Two possible corrections, calculated
 
@@ -219,7 +223,7 @@ The package gives no warning yet; the last column counts the misses that a warni
 
 | | Expected | Outcome |
 |---|---|---|
-| H1.1 | R and statsmodels: at least 13 digits on levels 1-2 | **No.** statsmodels yes, R only on 6 of 13 |
+| H1.1 | R and statsmodels: at least 13 digits on levels 1-2 | **No.** statsmodels yes in the first run (fewest 13.0; 12.9 in the repeat), R only on 6 of 13 |
 | H1.2 | iminuit and SciPy: 4-9 digits on level 1 and report success | **Partly.** Digits yes; SciPy reported success on 1 of 6 |
 | H1.3 | L3-01: R and statsmodels below 10 digits or a warning; iminuit and SciPy fail | **Partly.** R and statsmodels gave 11 digits without a warning |
 | H1.4 | L3-03: no 16-digit program is right; Laboratory refuses | **Yes** |

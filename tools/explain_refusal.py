@@ -3,13 +3,13 @@
 Usage: lab run JOB.json --report-root NEW_FOLDER 2> refusal.json ; python explain_refusal.py refusal.json
 Publication add-on. It only reads the first core's own answer, which Laboratory stores
 in encoded form while showing the general message INSTRUMENT_ERROR.
-Exit code 0: the first core reports that no solution exists. 1: any other case."""
+Exit code 0: the first core names a property of the data (no solution exists, or fewer than three points). 1: any other case."""
 import base64, json, sys
 
 MEANING = {
     "NO_FINITE_MLE": "NO SOLUTION EXISTS for these data. All events lie at the first or at the last time,\n"
                      "so lambda runs to infinity. A finite lambda from another program is not a property of the data.",
-    "INVALID_DOF": "NO ANSWER IS POSSIBLE: fewer than three points.",
+    "INVALID_DOF": "TOO FEW POINTS: Laboratory requires three. Two points can have a finite lambda, but the fit cannot be tested.",
     "NONIDENTIFIABLE_ALL_ZERO": "NO SOLUTION EXISTS: all counts are zero.",
     "INCONCLUSIVE": "The calculation failed; this does NOT mean that no solution exists. If the times start far from\n"
                     "zero (years, timestamps), subtract the first time, divide by the step and run again.",

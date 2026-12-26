@@ -19,7 +19,8 @@ These apply to the code in `idt-lab/` (commit `52862fe`). They are recorded, not
 
 ## Precision
 
-10. **χ² with extremely large counts is not proven accurate.** In set L3-03 the first core returned about 7.6·10²²¹ instead of 1.175. Its own 50/70-digit self-check caught this and the run was refused. Accuracy also depends on the data: the project records report an internal run in October 2026 of version 0.4 of the first core on 175 other cases, where the lowest agreement with the second core was 32.7 digits. That run is not part of this release.
+10. **`PASS` is about 30 digits, not the 50 that are printed.** For λ and A it means that the two calculations agree within a relative 1e-30. For χ²/(n−2) the same holds, except when the interval of the second core contains zero (an almost perfect fit): then only an absolute difference of 1e-30 is required, and a tiny χ² may have fewer correct digits or none. Agreement is not a proof that both are right. In a test of our own with 700 artificial traps, not part of this release, all 356 results with `PASS` had at least 30 correct digits; for the smallest rates, near 1e-20, hardly more.
+    **χ² with extremely large counts is not proven accurate.** In set L3-03 the first core returned about 7.6·10²²¹ instead of 1.175. Its own 50/70-digit self-check caught this and the run was refused. Accuracy also depends on the data: the project records report an internal run in October 2026 of version 0.4 of the first core on 175 other cases, where the lowest agreement with the second core was 32.7 digits. That run is not part of this release.
 
 ## Messages
 
@@ -41,4 +42,5 @@ These apply to the code in `idt-lab/` (commit `52862fe`). They are recorded, not
 
 ## Project
 
-20. One author; code written by AI agents; no external review and no independent replication yet.
+20. One author; code written by AI agents; no review by a person outside the project and no independent replication yet. An AI system checked the release: [RELEASE_CHECK.md](RELEASE_CHECK.md).
+21. **On Linux, which is not supported, a finished calculation can be lost in rare cases** (once in 770 runs in a stress test of our own, not part of this release): a waiting time in `subprocess_safety.py` can become negative. The run then ends with `INSTRUMENT_ERROR` and gives no number. The function is not used on a Mac.

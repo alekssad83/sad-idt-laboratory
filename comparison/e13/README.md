@@ -1,0 +1,1 @@
+The five files in this folder may be used in any way, without conditions. This covers our scripts only, not the R package `detectseparation`, which has its own licence (GPL-3) and is installed separately.

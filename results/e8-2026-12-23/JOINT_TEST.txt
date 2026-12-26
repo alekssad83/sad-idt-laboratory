@@ -1,0 +1,2 @@
+MAIN: lambda 2022 = 0.379672, statistic 16.5071 with 11 degrees of freedom, p = 0.1233
+WIDE: lambda 2022 = 0.476333, statistic 32.5065 with 13 degrees of freedom, p = 0.0020

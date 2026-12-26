@@ -2,6 +2,8 @@
 
 Customers of Jamaica Public Service (JPS) without electricity after Hurricane Melissa. `t` is the number of days since 2025-10-28. The figures were collected from public reports in November 2026 and checked against the pages again on 2026-12-22. Several are given there as "about", "more than" or "under". Some are rounded, sums of parishes, or derived from percentages of about 690,000 customers. They serve here only as realistic test input, not as an analysis of the restoration.
 
+The two values of χ²/(n−2) quoted in the documentation come from these figures: 2854 (2853.76, λ = 0.03156786…) from all twelve rows and 6661 (6661.18, λ = 0.03229730…) from the first six.
+
 | t | Customers | Report |
 |---|---|---|
 | 0 | 540000 | [Jamaica Observer, 2025-11-24](https://www.jamaicaobserver.com/2025/11/24/74-jps-customers-now-electricity-following-hurricane-melissa/) (total affected) |
