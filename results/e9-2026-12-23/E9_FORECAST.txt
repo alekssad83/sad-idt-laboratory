@@ -1,0 +1,24 @@
+===== E9. EARTHQUAKES BY MAGNITUDE, WORLD, 2006-2025 =====
+M55 events 9827  counts 6849 2058 618 196 84 18 3 1
+    Laboratory: lambda 2.366372, b = 1.0277 +- 0.0110, chi2/(n-2) 2.07, verify PASS
+    straight line through logarithms: b = 1.0954, difference +6.1 standard errors
+M50 events 37481  counts 27654 6849 2058 618 196 84 18 3 1
+    Laboratory: lambda 2.587486, b = 1.1237 +- 0.0062, chi2/(n-2) 17.14, verify PASS
+    straight line through logarithms: b = 1.0942, difference -4.7 standard errors
+
+FORECAST for 2027-01-01 to 2027-03-31 (UTC), whole world, made 2026-12-23T19:28:01 UTC
+   magnitude       median   95 % band     plain average
+   5.5-5.9            79     54 - 133         84.4
+   6.0-6.4            25     14 - 44          25.4
+   6.5-6.9             7      2 - 16           7.6
+   7.0-7.4             2      0 - 6            2.4
+   7.5-7.9             1      0 - 3            1.0
+   8.0 and more        0      0 - 2            0.3
+   all 6.0+           35     22 - 61          36.7
+   chance of at least one earthquake of 8.0 or more: 28 %
+
+CHECK ON THE PAST: 2026, not used for the fit, but already over
+   from 2026-01-01: 72  28  4  2  1  0   all 6.0+: 35 inside
+   from 2026-04-01: 81  23  9  3  2  0   all 6.0+: 37 inside
+   from 2026-07-01: 95  20  6  2  1  0   all 6.0+: 29 inside
+   inside the bands: 18 of 18

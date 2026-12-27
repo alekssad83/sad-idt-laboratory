@@ -1,6 +1,6 @@
 # Results of the comparisons E1-E8, E11 and E13
 
-E9, E10 and E12 are separate experiments and not part of this release.
+E9 is a forecast that can be checked only in April 2027. E10 and E12 are separate experiments and not part of this release.
 
 The protocol with 13 hypotheses was written and committed on 2026-12-02 (08:00 UTC), before the comparison runs. The commit was in a private repository, so outsiders have only the author's statement for this date. The original protocol is in Russian: [`comparison/PROTOCOL_E1_E3_v0_1.txt`](comparison/PROTOCOL_E1_E3_v0_1.txt). What was seen while debugging after registration is disclosed in `comparison/NOTES_AFTER_REGISTRATION.txt`.
 
@@ -177,6 +177,10 @@ Protocol: [`comparison/e8/PROTOCOL_E8.md`](comparison/e8/PROTOCOL_E8.md). Output
 | Same trial, 0 of 1119 and 18 of 1110 | 77.4 % | 78.1 % |
 
 In simulations the limit was wrong in at most 0.07 % of 20000 series per plan, against 2.5 % allowed: it is cautious for such small numbers.
+
+## E9. A forecast for the first quarter of 2027
+
+Made 2026-12-23, published before the quarter began. Laboratory calculated the rate at which the number of earthquakes falls with magnitude (world, 2006-2025, 9827 earthquakes of 5.5 and more): b = 1.028 ± 0.011. From this and the 80 past quarters follows, for example, 35 earthquakes of magnitude 6.0 and more from January to March 2027, 95 % band 22-61. It says nothing about where or when, and it must not be used for safety decisions. The plain average of past quarters gives almost the same numbers. Table, limits and the date of the check: [comparison/e9/README.md](comparison/e9/README.md). Its expectations are not counted in the totals below.
 
 ## E11. The R package detectseparation on the same data
 

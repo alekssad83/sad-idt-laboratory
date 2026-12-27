@@ -21,3 +21,5 @@ It recalculated the main tables of E1-E8, E11 and E13 with its own code. **Among
 Protocols and raw results of the runs were not edited. Two numbers could not be traced (χ²/(n−2) of 2854 and 6661); the data were in `comparison/DATA_SOURCES.md`, which now says so.
 
 Not checked: every single number in the texts, the source code of `detectseparation`, issue 30, the text of some sources, the installation on a Mac, and the dates of the private repository. Added at the same time from our own later tests: `KNOWN_LIMITATIONS.md`, numbers 10 and 21.
+
+The files of forecast E9 were added on 27 December 2026, after this check, and are not covered by it.
