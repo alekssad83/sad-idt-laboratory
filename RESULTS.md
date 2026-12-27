@@ -1,6 +1,6 @@
-# Results of the comparisons E1-E8, E11 and E13
+# Results of the comparisons E1-E8, E11 and E13, and forecast E9
 
-E9 is a forecast that can be checked only in April 2027. E10 and E12 are separate experiments and not part of this release.
+E9 is a forecast that can be checked only on or after 15 April 2027. E10 and E12 are separate experiments and not part of this release.
 
 The protocol with 13 hypotheses was written and committed on 2026-12-02 (08:00 UTC), before the comparison runs. The commit was in a private repository, so outsiders have only the author's statement for this date. The original protocol is in Russian: [`comparison/PROTOCOL_E1_E3_v0_1.txt`](comparison/PROTOCOL_E1_E3_v0_1.txt). What was seen while debugging after registration is disclosed in `comparison/NOTES_AFTER_REGISTRATION.txt`.
 

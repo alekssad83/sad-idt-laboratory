@@ -3,7 +3,7 @@
 python quake.py fetch NEW_FOLDER                     USGS catalogue 2006 to 2026-10-01
 python quake.py jobs FOLDER NEW_JOB_FOLDER
 python quake.py forecast FOLDER JOBS LAB.tsv OUT_FOLDER
-python quake.py check PREDICTION.json OUT_FOLDER     only from 2027-04-15"""
+The final check is made with check_e9.py."""
 import csv, datetime as dt, hashlib, json, math, sys, time, urllib.request
 from decimal import Decimal, ROUND_HALF_UP
 from fractions import Fraction
@@ -105,10 +105,8 @@ elif mode == "forecast":
     say("   inside the bands: %d of 18" % good)
     (out / "E9_FORECAST.txt").write_text("\n".join(lines) + "\n"); print("\n".join(lines))
 
+elif mode == "check":                                # switched off on 2026-12-27, see AMENDMENT_2026-12-27.md
+    sys.exit("STOP: use check_e9.py")
+
 else:
-    if dt.datetime.now(dt.timezone.utc).date() < dt.date(2027, 4, 15): sys.exit("STOP: the check is allowed from 2027-04-15")
-    p, out = json.loads(Path(sys.argv[2]).read_text()), Path(sys.argv[3]); fetch(p["from"], p["to"], out / "2027Q1.csv")
-    y = classes(between(read([out / "2027Q1.csv"]), dt.date(2027, 1, 1), dt.date(2027, 4, 1))); lines = ["===== E9. FORECAST MADE %s UTC, CHECKED =====" % p["made_at_utc"][:19]]
-    for i, c in enumerate(CLASSES): lines.append("%-13s forecast %5.0f (%.0f - %.0f)  observed %4d  %s" % (c, p["median"][i], p["low"][i], p["high"][i], y[i], "inside" if p["low"][i] <= y[i] <= p["high"][i] else "OUTSIDE"))
-    l6, m6, h6 = p["all_6_and_more"]; v = y[1:].sum(); lines.append("%-13s forecast %5.0f (%.0f - %.0f)  observed %4d  %s" % ("all 6.0+", m6, l6, h6, v, "inside" if l6 <= v <= h6 else "OUTSIDE"))
-    (out / "E9_CHECK.txt").write_text("\n".join(lines) + "\n"); print("\n".join(lines))
+    sys.exit(__doc__)

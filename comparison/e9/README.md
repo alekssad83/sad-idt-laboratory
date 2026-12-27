@@ -1,6 +1,6 @@
 # E9. A forecast: how many earthquakes in the first quarter of 2027?
 
-Made on 2026-12-23, published before 1 January 2027, to be checked after 15 April 2027. The result will be published whatever it is.
+Made on 2026-12-23, published before 1 January 2027, to be checked on or after 15 April 2027. The result will be published whatever it is.
 
 **This is not a prediction of where or when an earthquake will happen. It must not be used for any safety decision.** It says only how many earthquakes of each size the whole world is likely to have, as in earlier years.
 
@@ -18,7 +18,7 @@ Chance of at least one earthquake of 8.0 or more: 28 %. Period: 2027-01-01 00:00
 
 ## How it was made
 
-The number of earthquakes falls exponentially with magnitude (Gutenberg-Richter law). That is the model of Laboratory, with magnitude in place of time. Laboratory 1.0.0 calculated the rate from 9827 earthquakes of magnitude 5.5 and more in 2006-2025: lambda = 2.366372, which is b = 1.028 ± 0.011. The bands come from a simulation with the 80 quarters of those years. The rules were written before the catalogue was downloaded: [PROTOCOL_E9.md](PROTOCOL_E9.md).
+The number of earthquakes falls exponentially with magnitude (Gutenberg-Richter law). That is the model of Laboratory, with magnitude in place of time. Laboratory 1.0.0 calculated the rate from 9827 earthquakes of magnitude 5.5 and more in 2006-2025: lambda = 2.366372, which is b = 1.028 ± 0.011. The bands come from a simulation with the 80 quarters of those years. The rules were written before the catalogue was downloaded: [PROTOCOL_E9.md](PROTOCOL_E9.md). Later additions, among them the steps of the final check and two details of the simulation: [AMENDMENT_2026-12-27.md](AMENDMENT_2026-12-27.md).
 
 ## What is known so far
 
@@ -35,7 +35,7 @@ The number of earthquakes falls exponentially with magnitude (Gutenberg-Richter 
 
 - The bands are wide, and the plain average is almost the same forecast. Success would show that the method works, not that something new was discovered.
 - The law fits only roughly: chi2/(n-2) is 2.07 from magnitude 5.5 and 17.1 from 5.0. The second fit was not used, as fixed beforehand.
-- 2026 was already over when it was compared, so H9.4 is a check on the past and not a forecast.
+- The three quarters of 2026 were already over when they were compared, so H9.4 is a check on the past and not a forecast.
 - The catalogue is revised later. The numbers belong to the day of the download.
 - The forecast was made in a private repository of the author. For outsiders its date is the date of this publication.
 
@@ -44,9 +44,10 @@ The number of earthquakes falls exponentially with magnitude (Gutenberg-Richter 
 - [PREDICTION.json](../../results/e9-2026-12-23/PREDICTION.json): the forecast, unchanged since it was made. SHA-256 `cb870d49d5e8bf19199190d4c6fc88a1038c31d6ebf79132273e8f77514fb68d`
 - `QUARTERS.tsv`: number of earthquakes per class and quarter, 2006 to September 2026
 - `results/e9-2026-12-23/`: full output, the two job files for Laboratory, and the SHA-256 of the downloaded catalogue files
-- `quake.py`: the program (Python with numpy). From 2027-04-15: `python quake.py check ../../results/e9-2026-12-23/PREDICTION.json .`
+- `quake.py`: the program that made the forecast (Python with numpy). Its forecast part is unchanged.
+- `check_e9.py`: the program for the final check (Python only). It only reads and prints. The steps for April 2027 are in the [amendment](AMENDMENT_2026-12-27.md).
 
-On 2026-12-27 lambda and the bands were calculated again with separate code: lambda agreed to 16 digits, and the bands to within one earthquake.
+On 2026-12-27 lambda and the bands were calculated again with separate code: lambda from 5.5 agreed to 16 digits, and the bands to within one earthquake. ChatGPT also recalculated them on the same day and confirmed them.
 
 ## Source
 
