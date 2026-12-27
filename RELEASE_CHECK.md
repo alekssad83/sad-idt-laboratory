@@ -16,10 +16,12 @@ It recalculated the main tables of E1-E8, E11 and E13 with its own code. **Among
 | 8 | A seal shows every later change only if its checksum is kept elsewhere | `README.md` |
 | 9 | A wrong sign in one sentence of protocol E6 | `comparison/e6/CORRECTION_2026-12-26.md` |
 
-**Second round, same day.** ChatGPT compared candidate 9 with candidate 8, confirmed that `idt-lab/`, all protocols and all earlier results are unchanged, recalculated the new numbers, and named six remaining points, again with the verdict "fix first". The important one: our new sentence that `PASS` guarantees 30 digits was too strong, because for a χ² near zero the rule is absolute, not relative. All six are corrected here (`KNOWN_LIMITATIONS.md` 10 and 21, `INSTALL.md`, `CHANGELOG.md`, `tools/explain_refusal.py`, `comparison/e6/CORRECTION_2026-12-26.md` and this file).
+**Second round, same day.** ChatGPT compared candidate 9 with candidate 8, confirmed that `idt-lab/`, all protocols and all earlier results are unchanged, recalculated the new numbers, and named six remaining points, again with the verdict "fix first". The important one: our new sentence that `PASS` guarantees 30 digits was too strong, because the rule for χ²/(n−2) is absolute, not relative, when the interval of the second core contains zero. All six are corrected here (`KNOWN_LIMITATIONS.md` 10 and 21, `INSTALL.md`, `CHANGELOG.md`, `tools/explain_refusal.py`, `comparison/e6/CORRECTION_2026-12-26.md` and this file).
 
-Protocols and raw results of the runs were not edited. Two numbers could not be traced (χ²/(n−2) of 2854 and 6661); the data were in `comparison/DATA_SOURCES.md`, which now says so.
+**Third round, same day.** ChatGPT compared candidate 10 (commit `f1d2d4b`) with the two before it. It found the six points corrected and no new serious error; its verdict was "ready to release". It named two small points of wording, corrected on 27 December 2026 (`KNOWN_LIMITATIONS.md` 10 and this file).
+
+Protocols and raw results of the runs were not edited. In the first round two numbers could not be traced (χ²/(n−2) of 2854 and 6661); the data were in `comparison/DATA_SOURCES.md`, which now says so. In the second round ChatGPT recalculated both from these data and confirmed them.
 
 Not checked: every single number in the texts, the source code of `detectseparation`, issue 30, the text of some sources, the installation on a Mac, and the dates of the private repository. Added at the same time from our own later tests: `KNOWN_LIMITATIONS.md`, numbers 10 and 21.
 
-The files of forecast E9 were added on 27 December 2026, after this check, and are not covered by it.
+Added on 27 December 2026, after this check, and not covered by it: the files of forecast E9, two corrected sentences in `RESULTS.md` (E13 and the runs on the author's Mac), and number 22 of `KNOWN_LIMITATIONS.md`, which goes back to a later check by another AI system (Codex).

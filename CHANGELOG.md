@@ -8,6 +8,7 @@
 - Corrected before release: reference table with 60 digits (`REFERENCE_V2.tsv`) in place of a column that held only 28.
 - Corrected after a check on 26 December 2026: findings in texts, evaluation scripts and one helper, see [`RELEASE_CHECK.md`](RELEASE_CHECK.md). The program in `idt-lab/` did not change; `tools/explain_refusal.py` got clearer messages.
 - Added on 27 December 2026: forecast E9 for January to March 2027 ([`comparison/e9/README.md`](comparison/e9/README.md)). It cannot be checked before April 2027.
+- Corrected on 27 December 2026: wording in `RESULTS.md`, `KNOWN_LIMITATIONS.md` (10, new 22) and `RELEASE_CHECK.md`. No number changed.
 - Known limitations are listed, not fixed.
 
 Later development continues separately and will appear as new versions.

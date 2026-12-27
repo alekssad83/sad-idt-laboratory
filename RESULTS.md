@@ -219,7 +219,7 @@ The finding was reported to the authors of the package in [issue 30](https://git
 | 1e-6 | 92 | 1 |
 | 1e-7 | 91 | 0 |
 
-The package gives no warning yet; the last column counts the misses that a warning tied to its rank check would not reach. There was no false alarm in the 540 cases without separation. `check_truth.py` decided the 120 base tables again by the general definition of separation, and `rank_check.R` read the package's own classification; both agreed with the main script in every case. They were added after another AI system (Gemini) had criticized a draft of these conclusions. **Three of the six expectations failed:** a trial run had suggested that 1e-6 is enough, and the official run with new tables contained one case where it is not.
+Version 0.5.0 gives no warning; the development version has done so since 25 December 2026 (see E11). The last column counts the misses that a warning tied to its rank check would not reach. There was no false alarm in the 540 cases without separation. `check_truth.py` decided the 120 base tables again by the general definition of separation, and `rank_check.R` read the package's own classification; both agreed with the main script in every case. They were added after another AI system (Gemini) had criticized a draft of these conclusions. **Three of the six expectations failed:** a trial run had suggested that 1e-6 is enough, and the official run with new tables contained one case where it is not.
 
 ## The 42 expectations of E1-E8 and 18 of E11 and E13
 
@@ -324,7 +324,7 @@ They came from a trial run with other data, so they are not blind either. All ex
 
 The own-data workflow also ran successfully on GitHub with the example table. The skipped test needs a private archive of the author. The reproduction was organized by the author and is not an independent replication.
 
-Also run on the author's Mac, not included as data here: seven very large inputs (all refused, two because of limitation 7) and two outage series after Hurricane Melissa.
+Also run on the author's Mac, without the reports being included here: seven very large inputs (all refused, two because of limitation 7) and two outage series after Hurricane Melissa, whose figures are in [`comparison/DATA_SOURCES.md`](comparison/DATA_SOURCES.md).
 
 ## Data origin
 
